@@ -270,7 +270,13 @@ void Menu::execEnvironmentallyFriendlyMode() {
         std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
 
     } else {
-        std::cout << "Message:No possible route with max. walking time of "<< maxWalkTime << "minutes\n";
+        // std::cout << "Source:" << source_dest.first;
+        // std::cout << "Destination:" << source_dest.s
+        std::cout << "DrivingRoute:" << endl;
+        std::cout << "ParkingNode:" << endl;
+        std::cout << "WalkingRoute:" << endl;
+        std::cout << "TotalTime:" << endl; //<< result.walk_time+result.drive_time << "\n";
+        std::cout << result.error_message << std::endl;
     }
 
     data.resetGraph();

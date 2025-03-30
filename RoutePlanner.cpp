@@ -122,6 +122,8 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
 
     vector<int> path1;
     vector<int> path2;
+    EcoRouteResult result;
+
     // --- If includeNode is not used (-1), run regular Dijkstra ---
     if (includeNode == -1 || includeNode == source || includeNode == target) {
         path1 = dijkstra(g, source, target, data.get_locations_by_id());
@@ -143,15 +145,12 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
 
         path1.pop_back();
         path1.insert(path1.end(), path2.begin(), path2.end());
+
+        if (path1.empty()) {
+            result.error_message = "No valid path found due to blocked nodes or edges.";
+        }
     }
 
-    //adicionar flag para parar no parkingNode e mudar para walking
-    /*
-    int total_drive = 0;
-    int total_walk = 0;
-    vector<int> times_parkingNode(3,0);
-    */
-    EcoRouteResult result;
 
     // Find the index of the includeNode in path1 (only if isDriving is false)
     int includeNodeIndex = (isDriving) ? -1 : std::find(path1.begin(), path1.end(), includeNode) - path1.begin();
@@ -213,8 +212,8 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
         auto pathTargetParking = dijkstra(g, target, node.first, data.get_locations_by_id(), false);
 
         int walk_time = 0;
-        
-        for(int i = 0; i < pathTargetParking.size() - 1; i++) {         
+
+        for(int i = 0; i < pathTargetParking.size() - 1; i++) {
             int v1 = pathTargetParking[i];
             int v2 = pathTargetParking[i + 1];
             for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
@@ -253,27 +252,18 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
         }
     }
 
-
     unordered_map<int, Vertex<Location>*> targetParkingNodes = findParking(data, g, target, parkingNodesMap, maxWalkTime);
+    EcoRouteResult result;
 
-    
-    //unordered_map<int, Vertex<Location>*> sourceParkingNodes = findFirstParking(data, g, source, parkingNodesMap, true, maxWalkTime);
-
-    // Step 3: Find the intersection of parking nodes from the source and target
-    // unordered_map<int, Vertex<Location>*> commonParkingNodes;
-    // for (auto &node : sourceParkingNodes) {
-    //     // If the node is also in the targetParkingNodes map, add it to commonParkingNodes
-    //     if (targetParkingNodes.find(node.first) != targetParkingNodes.end()) {
-    //         commonParkingNodes[node.first] = node.second;
-    //     }
-    // }
+    if (targetParkingNodes.empty()) {
+        result.error_message = "No reachable parking nodes found with the max. walking time of " + std::to_string(maxWalkTime) + " minutes.";
+    }
 
     vector<int> bestPath;
     vector<int> bestTime_parkingNode(3,0);   //[0] = drive_time, [1] = walk_time, [2] = parkingNode
     int smallestTravelTime = INT_MAX;
     int biggestWalkTime = -1;
 
-    EcoRouteResult result;
 
     for (auto &node : targetParkingNodes){
         EcoRouteResult current_route = execRestrictedRoutePlanning(data, source, target, avoidNodes, avoidEdges, node.first, false);

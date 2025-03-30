@@ -17,14 +17,14 @@
 using namespace std;
 
 struct EcoRouteResult {
-    int error;           // if =0 means success, else error
+    string error_message;
     int drive_time;
     int walk_time;
     int parkingNode;
     std::vector<int> path;
 
     EcoRouteResult()
-        : error(0), drive_time(0), walk_time(0), parkingNode(-1) {}
+        : error_message(""), drive_time(0), walk_time(0), parkingNode(-1) {}
 };
 
 class RoutePlanner {
