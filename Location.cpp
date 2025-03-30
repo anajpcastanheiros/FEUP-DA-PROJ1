@@ -1,7 +1,6 @@
 #include "Location.h"
 #include <iostream>
 
-// ✅ Use std::string explicitly
 Location::Location(std::string name, std::string code, int id, bool parking) {
     this->name = name;
     this->code = code;

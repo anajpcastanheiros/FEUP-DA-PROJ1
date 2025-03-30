@@ -1,12 +1,7 @@
 #ifndef DATA_H
 #define DATA_H
-
-
-//#define LOCATIONS "../Data/Locations.csv"
-//#define DISTANCES "../Data/Distances.csv"
-
-#define LOCATIONS "../Data/LocSample.csv"
-#define DISTANCES "../Data/DisSample.csv"
+#define LOCATIONS "../Data/Locations.csv"
+#define DISTANCES "../Data/Distances.csv"
 
 #include "Graph.h"
 #include <string>

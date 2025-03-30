@@ -1,10 +1,4 @@
-//
-// Created by anacastanheiros on 3/25/25.
-//
-
-
 #include "RoutePlanner.h"
-
 #include <climits>
 
 RoutePlanner::RoutePlanner() {
@@ -37,7 +31,7 @@ std::vector<int> RoutePlanner::dijkstra(Graph<Location> g, int sourceId, int tar
         for (auto e : u->getAdj()) {
             if (!e->isSelected()) {
                 int w = e->getWeight(isDriving);
-                //cout << w << endl;
+
                 if (w == -1) continue; // skip inaccessible edges
 
                 Vertex<Location>* v = e->getDest();
@@ -55,7 +49,7 @@ std::vector<int> RoutePlanner::dijkstra(Graph<Location> g, int sourceId, int tar
 
     std::vector<int> path;
     Vertex<Location>* end = locations[targetId];
-    if (!end || end->getDist() == inf) return path; // no path found
+    if (!end || end->getDist() == inf) return path;
 
     for (int at = targetId; at != -1; at = prev[at]) {
         path.push_back(at);
@@ -124,12 +118,12 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
     vector<int> path2;
     EcoRouteResult result;
 
-    // --- If includeNode is not used (-1), run regular Dijkstra ---
+    // If includeNode is not used (-1), run regular Dijkstra
     if (includeNode == -1 || includeNode == source || includeNode == target) {
         path1 = dijkstra(g, source, target, data.get_locations_by_id());
     }
 
-    // --- Otherwise, run in two parts ---
+    // Otherwise, run in two parts
     else {
         path1 = dijkstra(g, source, includeNode, data.get_locations_by_id());
         if (path1.empty()) return {};
@@ -152,7 +146,6 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
     }
 
 
-    // Find the index of the includeNode in path1 (only if isDriving is false)
     int includeNodeIndex = (isDriving) ? -1 : std::find(path1.begin(), path1.end(), includeNode) - path1.begin();
 
     for (int i = 0; i < path1.size() - 1; i++) {
@@ -161,10 +154,10 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
         for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
             if (edge->getDest()->getInfo().getId() == v2) {
                 if (isDriving) {
-                    // Case 1: Both segments are driving
+                    //Both segments are driving
                     result.drive_time += edge->getWeight();
                 } else {
-                    // Case 2: First part is driving, second part is walking
+                    // first part is driving, second part is walking
                     if (i < includeNodeIndex) {
                         result.drive_time += edge->getWeight();
                     } else {
@@ -187,7 +180,6 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
     // Map to store reachable parking nodes from the source (target)
     unordered_map<int, Vertex<Location>*> reachableParkingNodes;
 
-    // Step 1: Run Dijkstra to find reachable parking nodes from the target
 
     for (auto &node : parkingNodesMap){
         auto pathTargetParking = dijkstra(g, target, node.first, data.get_locations_by_id(), false);
@@ -207,7 +199,6 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
         if (walk_time <= maxWalkTime){
             reachableParkingNodes[node.first] = node.second;
         }
-
     }
 
     return reachableParkingNodes;
@@ -215,9 +206,7 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
 
 
 EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime) {
-    // era pair<vector<int>, int>
     Graph<Location> g = data.get_graph();
-    // pair<vector<int>, int> p;
     vector<int> v;
 
     // Reset all visited flags
@@ -249,8 +238,6 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
     for (auto &node : targetParkingNodes){
         EcoRouteResult current_route = execRestrictedRoutePlanning(data, source, target, avoidNodes, avoidEdges, node.first, false);
 
-        // < travel time, if =  > bro walk_time
-
         int totalTravelTime = current_route.drive_time + current_route.walk_time;
 
         bool updateResult = false;
@@ -269,8 +256,8 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
             result.walk_time = current_route.walk_time;
             result.parkingNode = node.first;
             result.path = current_route.path;
-            smallestTravelTime = totalTravelTime;  // Update the smallest travel time
-            biggestWalkTime = current_route.walk_time;  // Update the biggest walk time if necessary
+            smallestTravelTime = totalTravelTime;
+            biggestWalkTime = current_route.walk_time;
         }
 
     }

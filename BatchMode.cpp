@@ -1,7 +1,3 @@
-//
-// Created by anacastanheiros on 3/19/25.
-//
-
 #include "BatchMode.h"
 #include "RoutePlanner.h"
 
@@ -25,7 +21,6 @@ void BatchMode::processBatchFile(const std::string &inputFile, const std::string
         return;
     }
 
-    // este metodo nao depende da ordem do input nem da quantidade de linhas
     // If we dont have [&], the lambda wont be able to access or modify the outer variables
     std::unordered_map<std::string, std::function<void(const std::string&)>> handlers = {
         {"Mode", [&](const std::string& v) {
@@ -58,38 +53,31 @@ void BatchMode::processBatchFile(const std::string &inputFile, const std::string
     std::string trimmedInput = v;
     trimmedInput.erase(remove(trimmedInput.begin(), trimmedInput.end(), ' '), trimmedInput.end());  // Remove spaces
 
-    // Check if the string is empty after trimming
     if (trimmedInput.empty()) return;
 
     std::string pairStr = "";
     size_t openPos, commaPos, closePos;
 
-    // Iterate through the string character by character
     for (size_t i = 0; i < trimmedInput.size(); ++i) {
-        // Look for the open parenthesis '('
         if (trimmedInput[i] == '(') {
             openPos = i;
-            pairStr.clear();  // Reset the pair string
+            pairStr.clear();
         }
 
-        // Look for the comma separating the two numbers
         if (trimmedInput[i] == ',' && openPos != std::string::npos) {
             commaPos = i;
-            pairStr = trimmedInput.substr(openPos + 1, commaPos - openPos - 1);  // Get first number (before comma)
-            openPos = std::string::npos; // Reset open position after extracting the first number
+            pairStr = trimmedInput.substr(openPos + 1, commaPos - openPos - 1);
+            openPos = std::string::npos;
         }
 
-        // Look for the closing parenthesis '()'
         if (trimmedInput[i] == ')') {
             closePos = i;
             if (!pairStr.empty()) {
-                std::string secondNumber = trimmedInput.substr(commaPos + 1, closePos - commaPos - 1);  // Get second number (after comma)
+                std::string secondNumber = trimmedInput.substr(commaPos + 1, closePos - commaPos - 1);
                 try {
-                    // Convert both parts to integers
                     int a = std::stoi(pairStr);
                     int b = std::stoi(secondNumber);
 
-                    // Add the pair to avoidEdges
                     this->AvoidSegments.emplace_back(a, b);
                 } catch (const std::invalid_argument& e) {
                     std::cerr << "Error parsing segment: " << e.what() << std::endl;
@@ -277,53 +265,51 @@ void BatchMode::execApproximateSolution(int errortype, std::ofstream &output) {
 
 void BatchMode::BatchDriveWalking(std::ofstream &output){
     EcoRouteResult result = routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, this->Source, this->Destination, this->AvoidNodes, this->AvoidSegments, this->MaxWalkTime);
-    // Format and output the result
+
     output << "Source:" << this->Source << std::endl;
     output << "Destination:" << this->Destination << std::endl;
     if (!result.path.empty()) {
-        // Extract the parking node (from result.first[2])
+
         int parkingNode = result.parkingNode;
 
-        // Print Driving Route (from 0 to parkingNode - 1)
+
         output << "DrivingRoute:";
         for (size_t i = 0; i < result.path.size(); ++i) {
-            output << result.path[i];  // Print the current node
+            output << result.path[i];
             if (result.path[i] == parkingNode) {
-                break;  // Stop after the parking node
+                break;
             }
             if (i != result.path.size() - 1) {
-                output << ",";  // Add commas between IDs
+                output << ",";
             }
         }
-        output << "(" << result.drive_time << ")\n";  // Print the drive time
+        output << "(" << result.drive_time << ")\n";
 
         output << "ParkingNode:" << parkingNode << "\n";
 
-        // Print Walking Route (from parkingNode to the end)
+
         output << "WalkingRoute:";
         bool first = true;
         for (size_t i = 0; i < result.path.size(); ++i) {
             if (result.path[i] == parkingNode) {
-                // Start printing walking route from parking node
+
                 for (size_t j = i; j < result.path.size(); ++j) {
-                    if (!first) output << ",";  // Add commas between IDs
+                    if (!first) output << ",";
                     output << result.path[j];
                     first = false;
                 }
-                break; // We have printed the walking route, so exit the loop
+                break;
             }
         }
-        output << "(" << result.walk_time << ")\n";  // Print the walk time
+        output << "(" << result.walk_time << ")\n";
 
         output << "TotalTime:" << result.walk_time+result.drive_time << "\n";
 
     } else {
-        // output << "Source:" << this->Source_dest.first;
-        // output << "Destination:" << source_dest.s
         output << "DrivingRoute:" << endl;
         output << "ParkingNode:" << endl;
         output << "WalkingRoute:" << endl;
-        output << "TotalTime:" << endl; //<< result.walk_time+result.drive_time << "\n";
+        output << "TotalTime:" << endl;
         output << result.error_message.first << std::endl;
         data.resetGraph();
     }

@@ -1,7 +1,3 @@
-//
-// Created by anacastanheiros on 3/25/25.
-//
-
 #ifndef ROUTEPLANNER_H
 #define ROUTEPLANNER_H
 #include "Graph.h"
@@ -17,7 +13,7 @@
 using namespace std;
 
 struct EcoRouteResult {
-    pair<string, int> error_message; //error 0 -> maxwalktime, error 1 -> nodes and edges
+    pair<string, int> error_message;
     int drive_time;
     int walk_time;
     int parkingNode;
@@ -41,7 +37,6 @@ public:
     EcoRouteResult execEnvironmentallyFriendlyRoutePlanning(
         Data data, int source, int target, const std::vector<int> &avoidNodes,
         const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime);
-    // unordered_map<int, Vertex<Location>*> findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving);
     unordered_map<int, Vertex<Location>*> findParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, int maxWalkTime);
 
 };

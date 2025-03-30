@@ -1,6 +1,5 @@
 #include "Data.h"
 
-
 Data::Data() : graph(Graph<Location>()) {
     loadLocations(LOCATIONS);
     loadDistances(DISTANCES);
@@ -14,7 +13,7 @@ void Data::loadLocations(const std::string& filename) {
     }
 
     std::string line;
-    std::getline(file, line); // skip header
+    std::getline(file, line);
 
     while (std::getline(file, line)) {
         std::stringstream ss(line);
@@ -91,6 +90,5 @@ void Data::resetGraph() {
         vertex->setDist(INF);
         vertex->setPath(nullptr);
         vertex->setVisited(false);
-        // Add setProcessing(false); if you use it
     }
 }

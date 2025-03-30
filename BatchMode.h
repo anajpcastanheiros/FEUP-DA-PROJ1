@@ -1,7 +1,3 @@
-//
-// Created by anacastanheiros on 3/19/25.
-//
-
 #ifndef BATCHMODE_H
 #define BATCHMODE_H
 #include <string>

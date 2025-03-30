@@ -1,10 +1,11 @@
 #include "Menu.h"
-#include "BatchMode.h"
 #include <iostream>
 #include <string>
 #include <fstream>
 #include <limits>
-
+#include <sstream>
+#include <vector>
+#include <utility>
 #include "Data.h"
 
 Menu::Menu() {
@@ -136,8 +137,6 @@ void Menu::execDriveMode() {
             if (edge->getDest()->getInfo().getId() == v2) {
                 auto e = edge->getWeight();
                 total += e;
-                //cout << e << endl;
-                //cout << total << endl;
                 break;
             }
         }
@@ -150,13 +149,12 @@ void Menu::execDriveMode() {
         for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
             if (edge->getDest()->getInfo().getId() == v2) {
                 total_t += edge->getWeight();
-                //cout << total << endl;
                 break;
             }
         }
     }
 
-    if (pair.first.size() <= 1) {       //REVER -> empty não funcionava no alternative
+    if (pair.first.size() <= 1) {
         cout << "none" << endl;
         return;
     }
@@ -243,39 +241,38 @@ void Menu::execApproximateSolution(Data data, int source, int target, const std:
 
     for (auto result : results){
         if (!result.path.empty()) {
-            // Extract the parking node (from result.first[2])
+
             int parkingNode = result.parkingNode;
 
-            // Print Driving Route (from 0 to parkingNode - 1)
             std::cout << "DrivingRoute:";
             for (size_t i = 0; i < result.path.size(); ++i) {
-                std::cout << result.path[i];  // Print the current node
+                std::cout << result.path[i];
                 if (result.path[i] == parkingNode) {
-                    break;  // Stop after the parking node
+                    break;
                 }
                 if (i != result.path.size() - 1) {
-                    std::cout << ",";  // Add commas between IDs
+                    std::cout << ",";
                 }
             }
-            std::cout << "(" << result.drive_time << ")\n";  // Print the drive time
+            std::cout << "(" << result.drive_time << ")\n";
 
             std::cout << "ParkingNode:" << parkingNode << "\n";
 
-            // Print Walking Route (from parkingNode to the end)
+
             std::cout << "WalkingRoute:";
             bool first = true;
             for (size_t i = 0; i < result.path.size(); ++i) {
                 if (result.path[i] == parkingNode) {
-                    // Start printing walking route from parking node
+
                     for (size_t j = i; j < result.path.size(); ++j) {
-                        if (!first) std::cout << ",";  // Add commas between IDs
+                        if (!first) std::cout << ",";
                         std::cout << result.path[j];
                         first = false;
                     }
-                    break; // We have printed the walking route, so exit the loop
+                    break;
                 }
             }
-            std::cout << "(" << result.walk_time << ")\n";  // Print the walk time
+            std::cout << "(" << result.walk_time << ")\n";
 
             std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
         }
@@ -302,36 +299,36 @@ void Menu::execEnvironmentallyFriendlyMode() {
     auto result = routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source_dest.first, source_dest.second, avoidNodes, avoidEdges, maxWalkTime);
 
     if (!result.path.empty()) {
-        // Extract the parking node (from result.first[2])
+
         int parkingNode = result.parkingNode;
 
-        // Print Driving Route (from 0 to parkingNode - 1)
+
         std::cout << "DrivingRoute:";
         for (size_t i = 0; i < result.path.size(); ++i) {
-            std::cout << result.path[i];  // Print the current node
+            std::cout << result.path[i];
             if (result.path[i] == parkingNode) {
-                break;  // Stop after the parking node
+                break;
             }
             if (i != result.path.size() - 1) {
-                std::cout << ",";  // Add commas between IDs
+                std::cout << ",";
             }
         }
-        std::cout << "(" << result.drive_time << ")\n";  // Print the drive time
+        std::cout << "(" << result.drive_time << ")\n";
 
         std::cout << "ParkingNode:" << parkingNode << "\n";
 
-        // Print Walking Route (from parkingNode to the end)
+
         std::cout << "WalkingRoute:";
         bool first = true;
         for (size_t i = 0; i < result.path.size(); ++i) {
             if (result.path[i] == parkingNode) {
-                // Start printing walking route from parking node
+
                 for (size_t j = i; j < result.path.size(); ++j) {
-                    if (!first) std::cout << ",";  // Add commas between IDs
+                    if (!first) std::cout << ",";
                     std::cout << result.path[j];
                     first = false;
                 }
-                break; // We have printed the walking route, so exit the loop
+                break;
             }
         }
         std::cout << "(" << result.walk_time << ")\n";  // Print the walk time
@@ -339,12 +336,12 @@ void Menu::execEnvironmentallyFriendlyMode() {
         std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
 
     } else {
-        // std::cout << "Source:" << source_dest.first;
-        // std::cout << "Destination:" << source_dest.s
+
+
         std::cout << "DrivingRoute:" << endl;
         std::cout << "ParkingNode:" << endl;
         std::cout << "WalkingRoute:" << endl;
-        std::cout << "TotalTime:" << endl; //<< result.walk_time+result.drive_time << "\n";
+        std::cout << "TotalTime:" << endl;
         std::cout << result.error_message.first << std::endl;
         data.resetGraph();
     }
@@ -382,11 +379,6 @@ pair<int,int> Menu::getSource_Destination() {
     return {sourceId,destId};
 }
 
-#include <iostream>
-#include <sstream>
-#include <vector>
-#include <string>
-#include <utility>
 
 void Menu::getAvoidData(std::vector<int>& avoidNodes,
                         std::vector<std::pair<int, int>>& avoidEdges,
@@ -396,7 +388,7 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
 
     std::string line;
 
-    // Read AvoidNodes
+
     std::cout << "Enter AvoidNodes:";
     std::getline(std::cin, line);
     if (!line.empty()) {
@@ -408,7 +400,7 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
         }
     }
 
-    // Read AvoidEdges
+
     std::cout << "Enter AvoidSegments:";
     std::getline(std::cin, line);
     if (!line.empty()) {
@@ -425,19 +417,19 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
                     avoidEdges.emplace_back(a, b);
                 }
             }
-            // Remove the comma at the start of the next segment (if any)
+
             if (ss.peek() == ',') ss.ignore();
         }
     }
 
-    // Read IncludeNode
+
     if (includeNode != -1) {
         std::cout << "Enter IncludeNode:";
-        std::getline(std::cin, line);  // Read input
+        std::getline(std::cin, line);
         if (!line.empty()) {
-            includeNode = std::stoi(line);  // Get the specific node to include
+            includeNode = std::stoi(line);
         } else {
-            includeNode = -1;  // No specific node to include
+            includeNode = -1;
         }
     }
 }
