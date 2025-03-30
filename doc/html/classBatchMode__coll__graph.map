@@ -1,0 +1,7 @@
+<map id="BatchMode" name="BatchMode">
+<area shape="rect" id="Node000001" title="This class handles the batch processing for the route planning project. It reads input from a batch f..." alt="" coords="139,248,345,533"/>
+<area shape="rect" id="Node000002" href="$classRoutePlanner.html" title=" " alt="" coords="5,5,249,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,185,183,231,178,233,160,187"/>
+<area shape="rect" id="Node000003" href="$classData.html" title="Handles the loading of location and distance data into a graph structure." alt="" coords="274,13,442,178"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="328,179,307,234,302,232,323,177"/>
+</map>

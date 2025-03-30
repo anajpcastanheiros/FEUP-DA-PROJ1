@@ -1,0 +1,79 @@
+\doxysection{Route\+Planner Class Reference}
+\hypertarget{classRoutePlanner}{}\label{classRoutePlanner}\index{RoutePlanner@{RoutePlanner}}
+
+
+{\ttfamily \#include $<$Route\+Planner.\+h$>$}
+
+
+
+Collaboration diagram for Route\+Planner\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=263pt]{classRoutePlanner__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRoutePlanner_ab75645ee04817b9402cc9d859641b16b}{Route\+Planner}} ()
+\item 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \mbox{\hyperlink{classRoutePlanner_a83edbaaaeeb4609914f3e6bf05dde119}{dijkstra}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{source}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{target}}, std\+::unordered\+\_\+map$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classEdge}{locations}}, \mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge}{is\+Driving}})
+\item 
+\mbox{\hyperlink{classEdge}{pair}}$<$ \mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{int}} $>$, \mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \mbox{\hyperlink{classRoutePlanner_a4b7586b2ab2874c81f2257d54c4d2159}{exec\+Independent\+Route\+Planning}} (\mbox{\hyperlink{classData}{Data}} data, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{source}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{target}})
+\item 
+\mbox{\hyperlink{structEcoRouteResult}{Eco\+Route\+Result}} \mbox{\hyperlink{classRoutePlanner_a6928be000522e35c1aef5d5bd3c1bb6b}{exec\+Restricted\+Route\+Planning}} (\mbox{\hyperlink{classData}{Data}} data, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{source}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{target}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Nodes}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Edges}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{include\+Node}}, \mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge}{is\+Driving}})
+\item 
+\mbox{\hyperlink{structEcoRouteResult}{Eco\+Route\+Result}} \mbox{\hyperlink{classRoutePlanner_a55b4cb99c4f44fd6611893eae0a53638}{exec\+Environmentally\+Friendly\+Route\+Planning}} (\mbox{\hyperlink{classData}{Data}} data, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{source}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{target}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Nodes}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Edges}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{max\+Walk\+Time}})
+\item 
+\mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classRoutePlanner_af1347b884db4789fb80f0329f8c57732}{find\+Parking}} (\mbox{\hyperlink{classData}{Data}} data, \mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{vertex\+ID}}, \mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classEdge}{parking\+Nodes\+Map}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{max\+Walk\+Time}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classRoutePlanner_ab75645ee04817b9402cc9d859641b16b}\label{classRoutePlanner_ab75645ee04817b9402cc9d859641b16b} 
+\index{RoutePlanner@{RoutePlanner}!RoutePlanner@{RoutePlanner}}
+\index{RoutePlanner@{RoutePlanner}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{RoutePlanner()}{RoutePlanner()}}
+{\footnotesize\ttfamily Route\+Planner\+::\+Route\+Planner (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRoutePlanner_a83edbaaaeeb4609914f3e6bf05dde119}\label{classRoutePlanner_a83edbaaaeeb4609914f3e6bf05dde119} 
+\index{RoutePlanner@{RoutePlanner}!dijkstra@{dijkstra}}
+\index{dijkstra@{dijkstra}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{dijkstra()}{dijkstra()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ Route\+Planner\+::dijkstra (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$}]{g,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{source,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{target,  }\item[{std\+::unordered\+\_\+map$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$}]{locations,  }\item[{\mbox{\hyperlink{classEdge}{bool}}}]{is\+Driving = {\ttfamily \mbox{\hyperlink{classEdge}{true}}} }\end{DoxyParamCaption})}
+
+\Hypertarget{classRoutePlanner_a55b4cb99c4f44fd6611893eae0a53638}\label{classRoutePlanner_a55b4cb99c4f44fd6611893eae0a53638} 
+\index{RoutePlanner@{RoutePlanner}!execEnvironmentallyFriendlyRoutePlanning@{execEnvironmentallyFriendlyRoutePlanning}}
+\index{execEnvironmentallyFriendlyRoutePlanning@{execEnvironmentallyFriendlyRoutePlanning}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{execEnvironmentallyFriendlyRoutePlanning()}{execEnvironmentallyFriendlyRoutePlanning()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structEcoRouteResult}{Eco\+Route\+Result}} Route\+Planner\+::exec\+Environmentally\+Friendly\+Route\+Planning (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classData}{Data}}}]{data,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{source,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{target,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&}]{avoid\+Nodes,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&}]{avoid\+Edges,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{max\+Walk\+Time }\end{DoxyParamCaption})}
+
+\Hypertarget{classRoutePlanner_a4b7586b2ab2874c81f2257d54c4d2159}\label{classRoutePlanner_a4b7586b2ab2874c81f2257d54c4d2159} 
+\index{RoutePlanner@{RoutePlanner}!execIndependentRoutePlanning@{execIndependentRoutePlanning}}
+\index{execIndependentRoutePlanning@{execIndependentRoutePlanning}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{execIndependentRoutePlanning()}{execIndependentRoutePlanning()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{pair}}$<$ \mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{int}} $>$, \mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{int}} $>$ $>$ Route\+Planner\+::exec\+Independent\+Route\+Planning (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classData}{Data}}}]{data,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{source,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{target }\end{DoxyParamCaption})}
+
+\Hypertarget{classRoutePlanner_a6928be000522e35c1aef5d5bd3c1bb6b}\label{classRoutePlanner_a6928be000522e35c1aef5d5bd3c1bb6b} 
+\index{RoutePlanner@{RoutePlanner}!execRestrictedRoutePlanning@{execRestrictedRoutePlanning}}
+\index{execRestrictedRoutePlanning@{execRestrictedRoutePlanning}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{execRestrictedRoutePlanning()}{execRestrictedRoutePlanning()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structEcoRouteResult}{Eco\+Route\+Result}} Route\+Planner\+::exec\+Restricted\+Route\+Planning (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classData}{Data}}}]{data,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{source,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{target,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&}]{avoid\+Nodes,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&}]{avoid\+Edges,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{include\+Node,  }\item[{\mbox{\hyperlink{classEdge}{bool}}}]{is\+Driving = {\ttfamily \mbox{\hyperlink{classEdge}{true}}} }\end{DoxyParamCaption})}
+
+\Hypertarget{classRoutePlanner_af1347b884db4789fb80f0329f8c57732}\label{classRoutePlanner_af1347b884db4789fb80f0329f8c57732} 
+\index{RoutePlanner@{RoutePlanner}!findParking@{findParking}}
+\index{findParking@{findParking}!RoutePlanner@{RoutePlanner}}
+\doxysubsubsection{\texorpdfstring{findParking()}{findParking()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ Route\+Planner\+::find\+Parking (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classData}{Data}}}]{data,  }\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$}]{g,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{vertex\+ID,  }\item[{\mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$}]{parking\+Nodes\+Map,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{max\+Walk\+Time }\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{RoutePlanner_8h}{Route\+Planner.\+h}}\item 
+src/\mbox{\hyperlink{RoutePlanner_8cpp}{Route\+Planner.\+cpp}}\end{DoxyCompactItemize}

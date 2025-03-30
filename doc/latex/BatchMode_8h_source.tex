@@ -1,0 +1,44 @@
+\doxysection{Batch\+Mode.\+h}
+\hypertarget{BatchMode_8h_source}{}\label{BatchMode_8h_source}\index{src/BatchMode.h@{src/BatchMode.h}}
+\mbox{\hyperlink{BatchMode_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ BATCHMODE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ BATCHMODE\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <climits>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RoutePlanner_8h}{RoutePlanner.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBatchMode}{BatchMode}}\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{classBatchMode_a5453cec12568e666563cf95e89c92981}{BatchMode}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00048\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBatchMode_afd18bb11a628224c7457f3999fc35026}{processBatchFile}}(\textcolor{keyword}{const}\ std::string\&\ inputFile,\ \textcolor{keyword}{const}\ std::string\&\ outputFile);}
+\DoxyCodeLine{00060\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBatchMode_a47b5c22b5f8f9037adc2737f8251a85f}{BatchDriving}}(std::ofstream\ \&output);}
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBatchMode_a7071f465a1b22d197b1e7c9d32845a4b}{BatchDriveWalking}}(std::ofstream\ \&output);}
+\DoxyCodeLine{00084\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBatchMode_a604d53fab628b6e436e5de01e02f9b81}{execApproximateSolution}}(\textcolor{keywordtype}{int}\ errortype,\ std::ofstream\ \&output);}
+\DoxyCodeLine{00093\ \ \ std::unordered\_map<std::string,\ std::function<void(\textcolor{keyword}{const}\ std::string\&)>>\ \mbox{\hyperlink{classBatchMode_aed07fd2f352e4d6f275c7511a7a1c740}{handlers}}();}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \textcolor{comment}{//\ Class\ member\ variables}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ std::string\ \mbox{\hyperlink{classBatchMode_abffed090158e13aceec7b9a2542e2002}{Mode}};\ }
+\DoxyCodeLine{00098\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classBatchMode_a350b4aee38899e6874edbc3729dd4798}{Source}};\ }
+\DoxyCodeLine{00099\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classBatchMode_ab716222993cc710b9c267e3ff6e645bb}{Destination}};\ }
+\DoxyCodeLine{00100\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classBatchMode_a807b607321f864eb7ce6779c027abdd1}{MaxWalkTime}}\ =\ INT\_MAX;\ }
+\DoxyCodeLine{00101\ \ \ std::vector<int>\ \mbox{\hyperlink{classBatchMode_a16debda39b140b5e60149fd2c2584f84}{AvoidNodes}};\ }
+\DoxyCodeLine{00102\ \ \ std::vector<std::pair<int,int>>\ \mbox{\hyperlink{classBatchMode_a39a466de16defa7e85234ce27f13a14a}{AvoidSegments}};\ }
+\DoxyCodeLine{00103\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classBatchMode_a38b0180c98a1e374824b672a6453b161}{IncludeNode}}\ =\ -\/1;\ \ }
+\DoxyCodeLine{00105\ \ \ \mbox{\hyperlink{classRoutePlanner}{RoutePlanner}}\ \mbox{\hyperlink{classBatchMode_a0a7bb507133a7355cef1fa2796d2809b}{routePlanner}};\ }
+\DoxyCodeLine{00106\ \ \ \mbox{\hyperlink{classData}{Data}}\ \mbox{\hyperlink{classBatchMode_a6103ae5e9e2167a0ce11ce72d4786dba}{data}};\ \ }
+\DoxyCodeLine{00107\ \};}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//BATCHMODE\_H}}
+
+\end{DoxyCode}

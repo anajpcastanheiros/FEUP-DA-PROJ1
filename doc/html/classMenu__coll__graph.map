@@ -1,0 +1,11 @@
+<map id="Menu" name="Menu">
+<area shape="rect" id="Node000001" title="Handles the user interface and execution logic of the GPS system." alt="" coords="107,596,325,876"/>
+<area shape="rect" id="Node000002" href="$classData.html" title="Handles the loading of location and distance data into a graph structure." alt="" coords="5,13,173,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,179,50,255,38,345,37,392,39,440,46,487,59,532,76,572,100,610,95,613,72,575,53,534,41,488,34,441,31,393,33,345,44,254,61,177"/>
+<area shape="rect" id="Node000004" href="$classBatchMode.html" title="This class handles the batch processing for the route planning project. It reads input from a batch f..." alt="" coords="113,248,319,533"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="127,177,151,232,146,234,122,179"/>
+<area shape="rect" id="Node000003" href="$classRoutePlanner.html" title=" " alt="" coords="221,5,465,185"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="356,185,360,261,360,349,352,443,333,534,315,582,310,580,328,533,347,442,355,349,355,261,350,186"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="265,187,252,210,242,233,238,231,247,208,260,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,533,219,580,213,580,213,533"/>
+</map>

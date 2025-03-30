@@ -1,0 +1,51 @@
+\doxysection{Route\+Planner.\+h}
+\hypertarget{RoutePlanner_8h_source}{}\label{RoutePlanner_8h_source}\index{src/RoutePlanner.h@{src/RoutePlanner.h}}
+\mbox{\hyperlink{RoutePlanner_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ROUTEPLANNER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ROUTEPLANNER\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Graph_8h}{Graph.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{MutablePriorityQueue_8h}{MutablePriorityQueue.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Location_8h}{Location.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Data_8h}{Data.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structEcoRouteResult}{EcoRouteResult}}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classEdge}{pair<string,\ int>}}\ \mbox{\hyperlink{structEcoRouteResult_a4de1f690a51ab535fb1b9679e57f91dc}{error\_message}};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structEcoRouteResult_a5dadcb41ed41a191526a557cbaf1652c}{drive\_time}};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structEcoRouteResult_a47fd857709601a91e639a35959395027}{walk\_time}};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structEcoRouteResult_ab7ddc2716360e027693e1c42c5a43031}{parkingNode}};}
+\DoxyCodeLine{00020\ \ \ \ \ std::vector<int>\ \mbox{\hyperlink{structEcoRouteResult_a0ed937095e6b540874ba5f0f8f24d690}{path}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{structEcoRouteResult_a62b953aca5734b2a9005d57ef68afa83}{EcoRouteResult}}()}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{structEcoRouteResult_a4de1f690a51ab535fb1b9679e57f91dc}{error\_message}}(\textcolor{stringliteral}{"{}"{}},\ 2),\ \mbox{\hyperlink{structEcoRouteResult_a5dadcb41ed41a191526a557cbaf1652c}{drive\_time}}(0),\ \mbox{\hyperlink{structEcoRouteResult_a47fd857709601a91e639a35959395027}{walk\_time}}(0),\ \mbox{\hyperlink{structEcoRouteResult_ab7ddc2716360e027693e1c42c5a43031}{parkingNode}}(-\/1)\ \{\}}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classRoutePlanner}{RoutePlanner}}\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{classRoutePlanner_ab75645ee04817b9402cc9d859641b16b}{RoutePlanner}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{classEdge}{vector<int>}}\ \mbox{\hyperlink{classRoutePlanner_a83edbaaaeeb4609914f3e6bf05dde119}{dijkstra}}(\mbox{\hyperlink{classEdge}{Graph<Location>}}\ \mbox{\hyperlink{classEdge}{g}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{source}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{target}},\ std::unordered\_map<\textcolor{keywordtype}{int},\mbox{\hyperlink{classEdge}{Vertex<Location>}}\ *>\ \mbox{\hyperlink{classEdge}{locations}},\textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classEdge}{isDriving}});}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{classEdge}{pair<vector<int>}},\mbox{\hyperlink{classEdge}{vector<int>}}>\ \mbox{\hyperlink{classRoutePlanner_a4b7586b2ab2874c81f2257d54c4d2159}{execIndependentRoutePlanning}}(\mbox{\hyperlink{classData}{Data}}\ data,\textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{source}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{target}});}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{structEcoRouteResult}{EcoRouteResult}}\ \mbox{\hyperlink{classRoutePlanner_a6928be000522e35c1aef5d5bd3c1bb6b}{execRestrictedRoutePlanning}}(\mbox{\hyperlink{classData}{Data}}\ data,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{source}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{target}},}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<int>\ \&\mbox{\hyperlink{classEdge}{avoidNodes}},}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<int,\ int>\ >\ \&\mbox{\hyperlink{classEdge}{avoidEdges}},}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{includeNode}},\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classEdge}{isDriving}});}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{structEcoRouteResult}{EcoRouteResult}}\ \mbox{\hyperlink{classRoutePlanner_a55b4cb99c4f44fd6611893eae0a53638}{execEnvironmentallyFriendlyRoutePlanning}}(}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classData}{Data}}\ data,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{source}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{target}},\ \textcolor{keyword}{const}\ std::vector<int>\ \&\mbox{\hyperlink{classEdge}{avoidNodes}},}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<int,\ int>\ >\ \&\mbox{\hyperlink{classEdge}{avoidEdges}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{maxWalkTime}});}
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{classEdge}{unordered\_map<int,\ Vertex<Location>}}*>\ \mbox{\hyperlink{classRoutePlanner_af1347b884db4789fb80f0329f8c57732}{findParking}}(\mbox{\hyperlink{classData}{Data}}\ data,\ \mbox{\hyperlink{classEdge}{Graph<Location>}}\ \mbox{\hyperlink{classEdge}{g}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{vertexID}},\ \mbox{\hyperlink{classEdge}{unordered\_map}}<\textcolor{keywordtype}{int},\ \mbox{\hyperlink{classEdge}{Vertex<Location>}}*>\ \mbox{\hyperlink{classEdge}{parkingNodesMap}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{maxWalkTime}});}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ROUTEPLANNER\_H}}
+
+\end{DoxyCode}

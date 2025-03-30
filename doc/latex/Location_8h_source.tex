@@ -1,0 +1,30 @@
+\doxysection{Location.\+h}
+\hypertarget{Location_8h_source}{}\label{Location_8h_source}\index{src/Location.h@{src/Location.h}}
+\mbox{\hyperlink{Location_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_\_LOCATION\_H\_\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_\_LOCATION\_H\_\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLocation}{Location}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{classLocation}{Location}}(std::string\ name,\ std::string\ code,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{bool}\ parking);}
+\DoxyCodeLine{00032\ \ \ \ \ std::string\ \mbox{\hyperlink{classLocation_aaedb2823c1fbb3abc28971d9be5b002e}{getName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ \ \ \ \ std::string\ \mbox{\hyperlink{classLocation_ab72a2e9cf5f4165f401d57cf99eb5f28}{getCode}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classLocation_ae9aedac0bccd95e58d89f7b62cfdb802}{getParking}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classLocation_a8ee8524c351b20c7afe6127b6ecb847b}{getId}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classLocation_a0c99c1e65cc6607121da4abdb4894b74}{operator==}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classLocation}{Location}}\ \&\mbox{\hyperlink{classEdge}{other}})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{friend}\ std::ostream\&\ \mbox{\hyperlink{classLocation_a08ff109b458ae282dfbb27e24fb771fb}{operator<<}}(std::ostream\&\ \mbox{\hyperlink{classEdge}{os}},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classLocation}{Location}}\&\ \mbox{\hyperlink{classEdge}{d}});}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00072\ \ \ \ \ std::string\ name;\ }
+\DoxyCodeLine{00073\ \ \ \ \ std::string\ code;\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{int}\ id;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{bool}\ parking;\ \ \ \ \ }
+\DoxyCodeLine{00076\ \};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_LOCATION\_H\_\_}}
+
+\end{DoxyCode}

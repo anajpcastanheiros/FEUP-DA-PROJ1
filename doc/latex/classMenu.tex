@@ -1,0 +1,291 @@
+\doxysection{Menu Class Reference}
+\hypertarget{classMenu}{}\label{classMenu}\index{Menu@{Menu}}
+
+
+Handles the user interface and execution logic of the GPS system.  
+
+
+
+
+{\ttfamily \#include $<$Menu.\+h$>$}
+
+
+
+Collaboration diagram for Menu\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classMenu__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMenu_ad466dd83355124a6ed958430450bfe94}{Menu}} ()
+\begin{DoxyCompactList}\small\item\em Constructs the \doxylink{classMenu}{Menu} object and initializes the internal data structures. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classMenu_af93a970cdfec463a8cb25ca65bf51da5}{run}} ()
+\begin{DoxyCompactList}\small\item\em Starts the GPS application and handles the main menu loop. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classMenu_abd77dedc8bc05dc8a86a10ae11535e65}{select\+Type\+Of\+Menu}} ()
+\begin{DoxyCompactList}\small\item\em Displays the entry point menu and gets the user’s choice. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_a64f6e185f9c1c3b31815daf4d5cffb64}{mode\+Choice}} ()
+\begin{DoxyCompactList}\small\item\em Prompts the user to select between driving and eco-\/friendly route modes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_ab7f8f78ac7f024a1c0519902a626faae}{driving\+Mode\+Functions}} ()
+\begin{DoxyCompactList}\small\item\em Displays and handles sub-\/options for driving mode planning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_a58c7dbb3111d67e0357e419e3b7ab1e2}{exec\+Drive\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Executes independent route planning and displays the best and alternative driving routes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_aee3ef395ed093a9307e59540be8ffcad}{exec\+Restricted\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Executes restricted route planning with avoid lists and optional node inclusion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_a1e5e663b98b63ce2d8f67bc9edf1a112}{exec\+Environmentally\+Friendly\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Executes the environmentally-\/friendly mixed-\/mode planning (driving + walking). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_af4ebb146a8eb3bb6ddaf20cd4fa307f0}{exec\+Approximate\+Solution}} (\mbox{\hyperlink{classData}{Data}} \mbox{\hyperlink{classMenu_a845463143b9b53d30ae5a625c141472d}{data}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{source}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{target}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Nodes}}, \mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Edges}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{max\+Walk\+Time}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{errortype}})
+\begin{DoxyCompactList}\small\item\em Executes an approximate solution for environmentally-\/friendly route planning. \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ \mbox{\hyperlink{classMenu_ad6579a8516f404431f15ec54fe476482}{get\+Source\+\_\+\+Destination}} ()
+\begin{DoxyCompactList}\small\item\em Prompts the user to enter source and destination IDs. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMenu_a11dcb4ffbe01495c120ae793105c8b11}{get\+Avoid\+Data}} (std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Nodes}}, std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&\mbox{\hyperlink{classEdge}{avoid\+Segments}}, \mbox{\hyperlink{classEdge}{int}} \&\mbox{\hyperlink{classEdge}{include\+Node}})
+\begin{DoxyCompactList}\small\item\em Prompts the user for avoid-\/nodes, avoid-\/segments, and include-\/node inputs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classData}{Data}} \mbox{\hyperlink{classMenu_a845463143b9b53d30ae5a625c141472d}{data}}
+\begin{DoxyCompactList}\small\item\em Holds the graph and location data loaded from CSV. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRoutePlanner}{Route\+Planner}} \mbox{\hyperlink{classMenu_a143bce2bb6e0ba6d0e37a0c43c81f10d}{route\+Planner}}
+\begin{DoxyCompactList}\small\item\em Used to perform the route planning logic. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classBatchMode}{Batch\+Mode}} \mbox{\hyperlink{classMenu_acc104241664b415969fae63d4cb8134d}{batch\+Mode}}
+\begin{DoxyCompactList}\small\item\em Handles batch file processing. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles the user interface and execution logic of the GPS system. 
+
+The \doxylink{classMenu}{Menu} class provides interactive CLI options, captures user input, and calls route planning functions (independent, restricted, eco-\/friendly) via the \doxylink{classRoutePlanner}{Route\+Planner} class. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classMenu_ad466dd83355124a6ed958430450bfe94}\label{classMenu_ad466dd83355124a6ed958430450bfe94} 
+\index{Menu@{Menu}!Menu@{Menu}}
+\index{Menu@{Menu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{Menu()}{Menu()}}
+{\footnotesize\ttfamily Menu\+::\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructs the \doxylink{classMenu}{Menu} object and initializes the internal data structures. 
+
+Initializes the \doxylink{classMenu}{Menu}, creating instances of \doxylink{classData}{Data}, \doxylink{classRoutePlanner}{Route\+Planner}, and \doxylink{classBatchMode}{Batch\+Mode}.
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(N + M), where N is the number of locations and M is the number of distances.
+
+Time complexity\+: O(N + M), where N is the number of locations, and M is the number of distances loaded. 
+\end{DoxyNote}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classMenu_ab7f8f78ac7f024a1c0519902a626faae}\label{classMenu_ab7f8f78ac7f024a1c0519902a626faae} 
+\index{Menu@{Menu}!drivingModeFunctions@{drivingModeFunctions}}
+\index{drivingModeFunctions@{drivingModeFunctions}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{drivingModeFunctions()}{drivingModeFunctions()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::driving\+Mode\+Functions (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Displays and handles sub-\/options for driving mode planning. 
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(1) for menu handling; planning functions themselves may take longer.
+
+Time complexity\+: O(1) — minimal overhead for input handling. 
+\end{DoxyNote}
+\Hypertarget{classMenu_af4ebb146a8eb3bb6ddaf20cd4fa307f0}\label{classMenu_af4ebb146a8eb3bb6ddaf20cd4fa307f0} 
+\index{Menu@{Menu}!execApproximateSolution@{execApproximateSolution}}
+\index{execApproximateSolution@{execApproximateSolution}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{execApproximateSolution()}{execApproximateSolution()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::exec\+Approximate\+Solution (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classData}{Data}}}]{data,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{source,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{target,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&}]{avoid\+Nodes,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&}]{avoid\+Edges,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{max\+Walk\+Time,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{errortype }\end{DoxyParamCaption})}
+
+
+
+Executes an approximate solution for environmentally-\/friendly route planning. 
+
+This method tries to find the best route with approximations when necessary.
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(p \texorpdfstring{$\ast$}{*} (V + E) \texorpdfstring{$\ast$}{*} log(\+V)), where p is the number of parking nodes evaluated. 
+\end{DoxyNote}
+\Hypertarget{classMenu_a58c7dbb3111d67e0357e419e3b7ab1e2}\label{classMenu_a58c7dbb3111d67e0357e419e3b7ab1e2} 
+\index{Menu@{Menu}!execDriveMode@{execDriveMode}}
+\index{execDriveMode@{execDriveMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{execDriveMode()}{execDriveMode()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::exec\+Drive\+Mode (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Executes independent route planning and displays the best and alternative driving routes. 
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O((V + E) \texorpdfstring{$\ast$}{*} log(\+V)) due to the two Dijkstra calls used in {\ttfamily exec\+Independent\+Route\+Planning}.
+
+Time complexity\+: O((V + E) \texorpdfstring{$\ast$}{*} log(\+V)), due to the two Dijkstra calls in {\ttfamily exec\+Independent\+Route\+Planning}. 
+\end{DoxyNote}
+\Hypertarget{classMenu_a1e5e663b98b63ce2d8f67bc9edf1a112}\label{classMenu_a1e5e663b98b63ce2d8f67bc9edf1a112} 
+\index{Menu@{Menu}!execEnvironmentallyFriendlyMode@{execEnvironmentallyFriendlyMode}}
+\index{execEnvironmentallyFriendlyMode@{execEnvironmentallyFriendlyMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{execEnvironmentallyFriendlyMode()}{execEnvironmentallyFriendlyMode()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::exec\+Environmentally\+Friendly\+Mode (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Executes the environmentally-\/friendly mixed-\/mode planning (driving + walking). 
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(p \texorpdfstring{$\ast$}{*} (V + E) \texorpdfstring{$\ast$}{*} log(\+V)), where p is the number of parking nodes evaluated.
+\end{DoxyNote}
+This method finds an eco-\/friendly route considering both driving and walking times, and includes parking options where available.
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(p \texorpdfstring{$\ast$}{*} (V + E) \texorpdfstring{$\ast$}{*} log(\+V)), where p is the number of parking nodes evaluated. 
+\end{DoxyNote}
+\Hypertarget{classMenu_aee3ef395ed093a9307e59540be8ffcad}\label{classMenu_aee3ef395ed093a9307e59540be8ffcad} 
+\index{Menu@{Menu}!execRestrictedMode@{execRestrictedMode}}
+\index{execRestrictedMode@{execRestrictedMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{execRestrictedMode()}{execRestrictedMode()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::exec\+Restricted\+Mode (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Executes restricted route planning with avoid lists and optional node inclusion. 
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(k \texorpdfstring{$\ast$}{*} (V + E) \texorpdfstring{$\ast$}{*} log(\+V)), where k is the number of Dijkstra calls (usually 1 or 2).
+
+Time complexity\+: O(k \texorpdfstring{$\ast$}{*} (V + E) \texorpdfstring{$\ast$}{*} log(\+V)), where k is the number of Dijkstra calls. 
+\end{DoxyNote}
+\Hypertarget{classMenu_a11dcb4ffbe01495c120ae793105c8b11}\label{classMenu_a11dcb4ffbe01495c120ae793105c8b11} 
+\index{Menu@{Menu}!getAvoidData@{getAvoidData}}
+\index{getAvoidData@{getAvoidData}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{getAvoidData()}{getAvoidData()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::get\+Avoid\+Data (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \&}]{avoid\+Nodes,  }\item[{std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \&}]{avoid\+Edges,  }\item[{\mbox{\hyperlink{classEdge}{int}} \&}]{include\+Node }\end{DoxyParamCaption})}
+
+
+
+Prompts the user for avoid-\/nodes, avoid-\/segments, and include-\/node inputs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em avoid\+Nodes} & Vector to fill with IDs of nodes to avoid. \\
+\hline
+{\em avoid\+Segments} & Vector to fill with (from, to) edge pairs to avoid. \\
+\hline
+{\em include\+Node} & ID of node to include in the route (or -\/1 if none).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Time complexity\+: O(A + S), where A is the number of avoid nodes and S is the number of avoid segments. 
+\end{DoxyNote}
+\Hypertarget{classMenu_ad6579a8516f404431f15ec54fe476482}\label{classMenu_ad6579a8516f404431f15ec54fe476482} 
+\index{Menu@{Menu}!getSource\_Destination@{getSource\_Destination}}
+\index{getSource\_Destination@{getSource\_Destination}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{getSource\_Destination()}{getSource\_Destination()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{pair}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ Menu\+::get\+Source\+\_\+\+Destination (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Prompts the user to enter source and destination IDs. 
+
+\begin{DoxyReturn}{Returns}
+A pair of integers representing source and destination vertex IDs.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time complexity\+: O(1) — involves parsing user input.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+A pair of integers representing source and destination vertex IDs.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time complexity\+: O(1), as it only involves parsing user input. 
+\end{DoxyNote}
+\Hypertarget{classMenu_a64f6e185f9c1c3b31815daf4d5cffb64}\label{classMenu_a64f6e185f9c1c3b31815daf4d5cffb64} 
+\index{Menu@{Menu}!modeChoice@{modeChoice}}
+\index{modeChoice@{modeChoice}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{modeChoice()}{modeChoice()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Menu\+::mode\+Choice (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Prompts the user to select between driving and eco-\/friendly route modes. 
+
+\begin{DoxyNote}{Note}
+Time complexity\+: O(1), bounded by user input processing.
+
+Time complexity\+: O(1) for menu logic. 
+\end{DoxyNote}
+\Hypertarget{classMenu_af93a970cdfec463a8cb25ca65bf51da5}\label{classMenu_af93a970cdfec463a8cb25ca65bf51da5} 
+\index{Menu@{Menu}!run@{run}}
+\index{run@{run}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Menu\+::run (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Starts the GPS application and handles the main menu loop. 
+
+\begin{DoxyReturn}{Returns}
+0 on exit.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time complexity\+: O(\+U), where U is the number of user interactions in the loop. 
+\end{DoxyNote}
+\Hypertarget{classMenu_abd77dedc8bc05dc8a86a10ae11535e65}\label{classMenu_abd77dedc8bc05dc8a86a10ae11535e65} 
+\index{Menu@{Menu}!selectTypeOfMenu@{selectTypeOfMenu}}
+\index{selectTypeOfMenu@{selectTypeOfMenu}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{selectTypeOfMenu()}{selectTypeOfMenu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Menu\+::select\+Type\+Of\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Displays the entry point menu and gets the user’s choice. 
+
+\begin{DoxyReturn}{Returns}
+The selected menu option.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time complexity\+: O(1). 
+\end{DoxyNote}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classMenu_acc104241664b415969fae63d4cb8134d}\label{classMenu_acc104241664b415969fae63d4cb8134d} 
+\index{Menu@{Menu}!batchMode@{batchMode}}
+\index{batchMode@{batchMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{batchMode}{batchMode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classBatchMode}{Batch\+Mode}} Menu\+::batch\+Mode}
+
+
+
+Handles batch file processing. 
+
+\Hypertarget{classMenu_a845463143b9b53d30ae5a625c141472d}\label{classMenu_a845463143b9b53d30ae5a625c141472d} 
+\index{Menu@{Menu}!data@{data}}
+\index{data@{data}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classData}{Data}} Menu\+::data}
+
+
+
+Holds the graph and location data loaded from CSV. 
+
+\Hypertarget{classMenu_a143bce2bb6e0ba6d0e37a0c43c81f10d}\label{classMenu_a143bce2bb6e0ba6d0e37a0c43c81f10d} 
+\index{Menu@{Menu}!routePlanner@{routePlanner}}
+\index{routePlanner@{routePlanner}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{routePlanner}{routePlanner}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRoutePlanner}{Route\+Planner}} Menu\+::route\+Planner}
+
+
+
+Used to perform the route planning logic. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Menu_8h}{Menu.\+h}}\item 
+src/\mbox{\hyperlink{Menu_8cpp}{Menu.\+cpp}}\end{DoxyCompactItemize}

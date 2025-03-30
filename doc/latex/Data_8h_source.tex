@@ -1,0 +1,42 @@
+\doxysection{Data.\+h}
+\hypertarget{Data_8h_source}{}\label{Data_8h_source}\index{src/Data.h@{src/Data.h}}
+\mbox{\hyperlink{Data_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DATA\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DATA\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ LOCATIONS\ "{}../Data/Locations.csv"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ DISTANCES\ "{}../Data/Distances.csv"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Graph_8h}{Graph.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Location_8h}{Location.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classData}{Data}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classData_af11f741cb7f587e2e495452a8905a22a}{Data}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classData_a68b7763e96a2358930b3c8c70ca74a97}{loadLocations}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classData_ac88c52438d9a5ec446c47427bf3bc76c}{loadDistances}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classGraph}{Graph<Location>}}\ \mbox{\hyperlink{classData_abe5e39f5ad4352329f6f0f6cad524314}{get\_graph}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ unordered\_map<int,\ Vertex<Location>*>\ \mbox{\hyperlink{classData_a38d01ef03b280475d4bb66157898d3be}{get\_locations\_by\_id}}();}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classData_a6fb3d74b9d9c443622ee335e08cc14ff}{resetGraph}}();}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classGraph}{Graph<Location>}}\ graph;\ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ unordered\_map<int,\ Vertex<Location>*>\ locations\_by\_id;\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ unordered\_map<string,\ Vertex<Location>*>\ location\_by\_code;\ }
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DATA\_H}}
+
+\end{DoxyCode}

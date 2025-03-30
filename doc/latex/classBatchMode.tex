@@ -1,0 +1,341 @@
+\doxysection{Batch\+Mode Class Reference}
+\hypertarget{classBatchMode}{}\label{classBatchMode}\index{BatchMode@{BatchMode}}
+
+
+This class handles the batch processing for the route planning project. It reads input from a batch file, processes the route planning according to the specified parameters, and writes the results to an output file. It supports both driving and walking modes, along with restricted and environmentally friendly route planning.  
+
+
+
+
+{\ttfamily \#include $<$Batch\+Mode.\+h$>$}
+
+
+
+Collaboration diagram for Batch\+Mode\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classBatchMode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBatchMode_a5453cec12568e666563cf95e89c92981}{Batch\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{classBatchMode}{Batch\+Mode} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classBatchMode_afd18bb11a628224c7457f3999fc35026}{process\+Batch\+File}} (\mbox{\hyperlink{classEdge}{const}} std\+::string \&\mbox{\hyperlink{classEdge}{input\+File}}, \mbox{\hyperlink{classEdge}{const}} std\+::string \&\mbox{\hyperlink{classEdge}{output\+File}})
+\begin{DoxyCompactList}\small\item\em Processes the input batch file and writes the results to the output file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classBatchMode_a47b5c22b5f8f9037adc2737f8251a85f}{Batch\+Driving}} (std\+::ofstream \&\mbox{\hyperlink{classEdge}{output}})
+\begin{DoxyCompactList}\small\item\em Executes the driving route planning and writes the result to the output file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classBatchMode_a7071f465a1b22d197b1e7c9d32845a4b}{Batch\+Drive\+Walking}} (std\+::ofstream \&\mbox{\hyperlink{classEdge}{output}})
+\begin{DoxyCompactList}\small\item\em Executes the walking and driving route planning for environmentally friendly routes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classBatchMode_a604d53fab628b6e436e5de01e02f9b81}{exec\+Approximate\+Solution}} (\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{errortype}}, std\+::ofstream \&\mbox{\hyperlink{classEdge}{output}})
+\begin{DoxyCompactList}\small\item\em Executes the approximate solution for environmentally friendly route planning. \end{DoxyCompactList}\item 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::function$<$ \mbox{\hyperlink{classEdge}{void}}(\mbox{\hyperlink{classEdge}{const}} std\+::string \&)$>$ $>$ \mbox{\hyperlink{classBatchMode_aed07fd2f352e4d6f275c7511a7a1c740}{handlers}} ()
+\begin{DoxyCompactList}\small\item\em Handler for batch file key-\/value parsing. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classBatchMode_abffed090158e13aceec7b9a2542e2002}{Mode}}
+\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classBatchMode_a350b4aee38899e6874edbc3729dd4798}{Source}}
+\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classBatchMode_ab716222993cc710b9c267e3ff6e645bb}{Destination}}
+\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classBatchMode_a807b607321f864eb7ce6779c027abdd1}{Max\+Walk\+Time}} = \mbox{\hyperlink{classEdge}{INT\+\_\+\+MAX}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classEdge}{int}} $>$ \mbox{\hyperlink{classBatchMode_a16debda39b140b5e60149fd2c2584f84}{Avoid\+Nodes}}
+\item 
+std\+::vector$<$ std\+::pair$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classEdge}{int}} $>$ $>$ \mbox{\hyperlink{classBatchMode_a39a466de16defa7e85234ce27f13a14a}{Avoid\+Segments}}
+\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classBatchMode_a38b0180c98a1e374824b672a6453b161}{Include\+Node}} = -\/1
+\item 
+\mbox{\hyperlink{classRoutePlanner}{Route\+Planner}} \mbox{\hyperlink{classBatchMode_a0a7bb507133a7355cef1fa2796d2809b}{route\+Planner}}
+\item 
+\mbox{\hyperlink{classData}{Data}} \mbox{\hyperlink{classBatchMode_a6103ae5e9e2167a0ce11ce72d4786dba}{data}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This class handles the batch processing for the route planning project. It reads input from a batch file, processes the route planning according to the specified parameters, and writes the results to an output file. It supports both driving and walking modes, along with restricted and environmentally friendly route planning. 
+
+The class interacts with other components such as {\ttfamily \doxylink{classRoutePlanner}{Route\+Planner}} and {\ttfamily \doxylink{classData}{Data}} to compute the routes based on the input parameters. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBatchMode_a5453cec12568e666563cf95e89c92981}\label{classBatchMode_a5453cec12568e666563cf95e89c92981} 
+\index{BatchMode@{BatchMode}!BatchMode@{BatchMode}}
+\index{BatchMode@{BatchMode}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{BatchMode()}{BatchMode()}}
+{\footnotesize\ttfamily Batch\+Mode\+::\+Batch\+Mode (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{classBatchMode}{Batch\+Mode} class. 
+
+\doxylink{classBatchMode}{Batch\+Mode} constructor.
+
+Initializes the {\ttfamily \doxylink{classData}{Data}} and {\ttfamily \doxylink{classRoutePlanner}{Route\+Planner}} objects to be used for batch processing.
+
+Initializes the {\ttfamily \doxylink{classData}{Data}} and {\ttfamily \doxylink{classRoutePlanner}{Route\+Planner}} objects used in the batch mode operations.
+
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+\texorpdfstring{$<$}{<} Initializes the data object (stores the graph and data)
+
+\texorpdfstring{$<$}{<} Initializes the route planner object (handles route calculations)
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBatchMode_a7071f465a1b22d197b1e7c9d32845a4b}\label{classBatchMode_a7071f465a1b22d197b1e7c9d32845a4b} 
+\index{BatchMode@{BatchMode}!BatchDriveWalking@{BatchDriveWalking}}
+\index{BatchDriveWalking@{BatchDriveWalking}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{BatchDriveWalking()}{BatchDriveWalking()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Batch\+Mode\+::\+Batch\+Drive\+Walking (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{output }\end{DoxyParamCaption})}
+
+
+
+Executes the walking and driving route planning for environmentally friendly routes. 
+
+Handles the batch process for driving and walking routes, calculating the paths and writing them to the output file.
+
+This function calculates the driving route to a parking node, followed by a walking route to the destination, considering constraints like max walking time. The result is written to the output file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & The output file stream where the results will be written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item {\bfseries{O(V log V + E log V)}} for Dijkstra\textquotesingle{}s algorithm used to calculate the driving and walking paths.
+\end{DoxyItemize}
+\end{DoxyNote}
+This function processes driving and walking routes with constraints (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., maximum walk time) and outputs the results.
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & The output file stream where the results are written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item Environmentally friendly route planning with constraints\+: {\bfseries{O(V log V + E log V)}} where V is the number of vertices and E is the number of edges. 
+\end{DoxyItemize}
+\end{DoxyNote}
+\Hypertarget{classBatchMode_a47b5c22b5f8f9037adc2737f8251a85f}\label{classBatchMode_a47b5c22b5f8f9037adc2737f8251a85f} 
+\index{BatchMode@{BatchMode}!BatchDriving@{BatchDriving}}
+\index{BatchDriving@{BatchDriving}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{BatchDriving()}{BatchDriving()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Batch\+Mode\+::\+Batch\+Driving (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{output }\end{DoxyParamCaption})}
+
+
+
+Executes the driving route planning and writes the result to the output file. 
+
+Processes the driving route and writes the result to the output file.
+
+Calculates both the best and alternative driving routes. It supports the handling of constraints such as avoiding specific nodes or segments and including a specific node in the route.
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & The output file stream where the results will be written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item For each route calculation\+: {\bfseries{O(V log V + E log V)}} where V is the number of vertices and E is the number of edges.
+\end{DoxyItemize}
+\end{DoxyNote}
+This function calculates both the best and alternative driving routes and writes the results to the output file. It handles the basic route planning and the restricted mode if nodes or segments need to be avoided.
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & The output file stream where the results are written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item Dijkstra’s algorithm\+: {\bfseries{O(V log V + E log V)}} where V is the number of vertices (locations) and E is the number of edges (paths). 
+\end{DoxyItemize}
+\end{DoxyNote}
+\Hypertarget{classBatchMode_a604d53fab628b6e436e5de01e02f9b81}\label{classBatchMode_a604d53fab628b6e436e5de01e02f9b81} 
+\index{BatchMode@{BatchMode}!execApproximateSolution@{execApproximateSolution}}
+\index{execApproximateSolution@{execApproximateSolution}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{execApproximateSolution()}{execApproximateSolution()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Batch\+Mode\+::exec\+Approximate\+Solution (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{int}}}]{errortype,  }\item[{std\+::ofstream \&}]{output }\end{DoxyParamCaption})}
+
+
+
+Executes the approximate solution for environmentally friendly route planning. 
+
+Executes the environmentally friendly route planning, providing an approximate solution.
+
+Generates one or more route planning results based on different error types and writes the results to the output file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em errortype} & Specifies the type of error to adjust the route planning (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., nodes to avoid). \\
+\hline
+{\em output} & The output file stream where the results will be written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item {\bfseries{O(V log V + E log V)}} for each route planning calculation.
+\end{DoxyItemize}
+\end{DoxyNote}
+This function calculates routes that avoid specific nodes or segments, considering a maximum walking time. It generates multiple solutions based on different error types and writes the results to the output file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em errortype} & The type of error used to adjust the avoidance of nodes and segments. \\
+\hline
+{\em output} & The output file stream where the results are written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item For each route calculation\+: {\bfseries{O(V log V + E log V)}} where V is the number of vertices and E is the number of edges. 
+\end{DoxyItemize}
+\end{DoxyNote}
+\Hypertarget{classBatchMode_aed07fd2f352e4d6f275c7511a7a1c740}\label{classBatchMode_aed07fd2f352e4d6f275c7511a7a1c740} 
+\index{BatchMode@{BatchMode}!handlers@{handlers}}
+\index{handlers@{handlers}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{handlers()}{handlers()}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$ std\+::string, std\+::function$<$ \mbox{\hyperlink{classEdge}{void}}(\mbox{\hyperlink{classEdge}{const}} std\+::string \&)$>$ $>$ Batch\+Mode\+::handlers (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Handler for batch file key-\/value parsing. 
+
+This unordered map associates each key in the batch file with a corresponding function that processes the value. It allows dynamic assignment of values to class member variables.
+
+\begin{DoxyReturn}{Returns}
+A map that connects keys from the batch file to the corresponding handler functions. 
+\end{DoxyReturn}
+\Hypertarget{classBatchMode_afd18bb11a628224c7457f3999fc35026}\label{classBatchMode_afd18bb11a628224c7457f3999fc35026} 
+\index{BatchMode@{BatchMode}!processBatchFile@{processBatchFile}}
+\index{processBatchFile@{processBatchFile}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{processBatchFile()}{processBatchFile()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Batch\+Mode\+::process\+Batch\+File (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} std\+::string \&}]{input\+File,  }\item[{\mbox{\hyperlink{classEdge}{const}} std\+::string \&}]{output\+File }\end{DoxyParamCaption})}
+
+
+
+Processes the input batch file and writes the results to the output file. 
+
+Processes the batch input file and executes corresponding route planning based on the input.
+
+This function reads the input file, extracts parameters like {\ttfamily Mode}, {\ttfamily Source}, {\ttfamily Destination}, {\ttfamily Avoid\+Nodes}, and {\ttfamily Avoid\+Segments}, and calls the corresponding route planning functions (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., {\ttfamily Batch\+Driving}, {\ttfamily Batch\+Drive\+Walking}).
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+File} & The path to the input batch file. \\
+\hline
+{\em output\+File} & The path to the output file where the results will be written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item Reading the input file\+: {\bfseries{O(n)}}, where n is the number of lines in the file.
+\item The overall complexity depends on the function called (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., {\ttfamily Batch\+Driving}, {\ttfamily Batch\+Drive\+Walking}).
+\end{DoxyItemize}
+\end{DoxyNote}
+This function opens the input file, reads the parameters, and then based on the mode selected (driving or walking), it calls the corresponding functions (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., {\ttfamily Batch\+Driving}, {\ttfamily Batch\+Drive\+Walking}). The result is written to the output file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+File} & The path to the input file that defines the parameters for route planning. \\
+\hline
+{\em output\+File} & The path to the output file where the results will be written.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Time Complexity\+:
+\begin{DoxyItemize}
+\item Reading the input file\+: O(n), where n is the number of lines in the input file.
+\item The overall complexity is determined by the batch mode processing function (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., {\ttfamily Batch\+Driving}, {\ttfamily Batch\+Drive\+Walking}). 
+\end{DoxyItemize}
+\end{DoxyNote}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classBatchMode_a16debda39b140b5e60149fd2c2584f84}\label{classBatchMode_a16debda39b140b5e60149fd2c2584f84} 
+\index{BatchMode@{BatchMode}!AvoidNodes@{AvoidNodes}}
+\index{AvoidNodes@{AvoidNodes}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{AvoidNodes}{AvoidNodes}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{classEdge}{int}}$>$ Batch\+Mode\+::\+Avoid\+Nodes}
+
+Vector of nodes to avoid \Hypertarget{classBatchMode_a39a466de16defa7e85234ce27f13a14a}\label{classBatchMode_a39a466de16defa7e85234ce27f13a14a} 
+\index{BatchMode@{BatchMode}!AvoidSegments@{AvoidSegments}}
+\index{AvoidSegments@{AvoidSegments}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{AvoidSegments}{AvoidSegments}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::pair$<$\mbox{\hyperlink{classEdge}{int}},\mbox{\hyperlink{classEdge}{int}}$>$ $>$ Batch\+Mode\+::\+Avoid\+Segments}
+
+List of segments (pairs of nodes) to avoid \Hypertarget{classBatchMode_a6103ae5e9e2167a0ce11ce72d4786dba}\label{classBatchMode_a6103ae5e9e2167a0ce11ce72d4786dba} 
+\index{BatchMode@{BatchMode}!data@{data}}
+\index{data@{data}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classData}{Data}} Batch\+Mode\+::data}
+
+\doxylink{classData}{Data} object containing the graph and dataset \Hypertarget{classBatchMode_ab716222993cc710b9c267e3ff6e645bb}\label{classBatchMode_ab716222993cc710b9c267e3ff6e645bb} 
+\index{BatchMode@{BatchMode}!Destination@{Destination}}
+\index{Destination@{Destination}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{Destination}{Destination}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Batch\+Mode\+::\+Destination}
+
+The destination location ID \Hypertarget{classBatchMode_a38b0180c98a1e374824b672a6453b161}\label{classBatchMode_a38b0180c98a1e374824b672a6453b161} 
+\index{BatchMode@{BatchMode}!IncludeNode@{IncludeNode}}
+\index{IncludeNode@{IncludeNode}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{IncludeNode}{IncludeNode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Batch\+Mode\+::\+Include\+Node = -\/1}
+
+A specific node to include in the route, if any \Hypertarget{classBatchMode_a807b607321f864eb7ce6779c027abdd1}\label{classBatchMode_a807b607321f864eb7ce6779c027abdd1} 
+\index{BatchMode@{BatchMode}!MaxWalkTime@{MaxWalkTime}}
+\index{MaxWalkTime@{MaxWalkTime}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{MaxWalkTime}{MaxWalkTime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Batch\+Mode\+::\+Max\+Walk\+Time = \mbox{\hyperlink{classEdge}{INT\+\_\+\+MAX}}}
+
+Maximum time allowed for walking (for environmentally friendly routes) \Hypertarget{classBatchMode_abffed090158e13aceec7b9a2542e2002}\label{classBatchMode_abffed090158e13aceec7b9a2542e2002} 
+\index{BatchMode@{BatchMode}!Mode@{Mode}}
+\index{Mode@{Mode}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{Mode}{Mode}}
+{\footnotesize\ttfamily std\+::string Batch\+Mode\+::\+Mode}
+
+Mode of route planning (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., driving, walking) \Hypertarget{classBatchMode_a0a7bb507133a7355cef1fa2796d2809b}\label{classBatchMode_a0a7bb507133a7355cef1fa2796d2809b} 
+\index{BatchMode@{BatchMode}!routePlanner@{routePlanner}}
+\index{routePlanner@{routePlanner}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{routePlanner}{routePlanner}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRoutePlanner}{Route\+Planner}} Batch\+Mode\+::route\+Planner}
+
+\doxylink{classRoutePlanner}{Route\+Planner} object for performing the route calculations \Hypertarget{classBatchMode_a350b4aee38899e6874edbc3729dd4798}\label{classBatchMode_a350b4aee38899e6874edbc3729dd4798} 
+\index{BatchMode@{BatchMode}!Source@{Source}}
+\index{Source@{Source}!BatchMode@{BatchMode}}
+\doxysubsubsection{\texorpdfstring{Source}{Source}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Batch\+Mode\+::\+Source}
+
+The source location ID 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{BatchMode_8h}{Batch\+Mode.\+h}}\item 
+src/\mbox{\hyperlink{BatchMode_8cpp}{Batch\+Mode.\+cpp}}\end{DoxyCompactItemize}

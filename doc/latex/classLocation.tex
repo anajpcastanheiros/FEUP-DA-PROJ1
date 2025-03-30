@@ -1,0 +1,188 @@
+\doxysection{Location Class Reference}
+\hypertarget{classLocation}{}\label{classLocation}\index{Location@{Location}}
+
+
+Represents a location with an id, name, code, and parking availability.  
+
+
+
+
+{\ttfamily \#include $<$Location.\+h$>$}
+
+
+
+Collaboration diagram for Location\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{classLocation__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLocation_aab2559460d29fd803a373cfcf3aafd44}{Location}} (std\+::string name, std\+::string code, \mbox{\hyperlink{classEdge}{int}} id, \mbox{\hyperlink{classEdge}{bool}} parking)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classLocation}{Location} object with the specified name, code, id, and parking availability. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLocation_aaedb2823c1fbb3abc28971d9be5b002e}{get\+Name}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Retrieves the name of the location. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLocation_ab72a2e9cf5f4165f401d57cf99eb5f28}{get\+Code}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Retrieves the code of the location. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classLocation_ae9aedac0bccd95e58d89f7b62cfdb802}{get\+Parking}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Checks if parking is available at the location. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classLocation_a8ee8524c351b20c7afe6127b6ecb847b}{get\+Id}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Retrieves the unique identifier for the location. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classLocation_a0c99c1e65cc6607121da4abdb4894b74}{operator==}} (\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&\mbox{\hyperlink{classEdge}{other}}) \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Compares two \doxylink{classLocation}{Location} objects for equality. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{classLocation_a08ff109b458ae282dfbb27e24fb771fb}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{classEdge}{os}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&\mbox{\hyperlink{classEdge}{d}})
+\begin{DoxyCompactList}\small\item\em Overloaded output stream operator for printing \doxylink{classLocation}{Location} details. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a location with an id, name, code, and parking availability. 
+
+This class provides methods to access the details of a location, including its name, code, parking availability, and id. It also includes an overloaded equality operator and a friend function to format the location details for printing. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLocation_aab2559460d29fd803a373cfcf3aafd44}\label{classLocation_aab2559460d29fd803a373cfcf3aafd44} 
+\index{Location@{Location}!Location@{Location}}
+\index{Location@{Location}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{Location()}{Location()}}
+{\footnotesize\ttfamily Location\+::\+Location (\begin{DoxyParamCaption}\item[{std\+::string}]{name,  }\item[{std\+::string}]{code,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{id,  }\item[{\mbox{\hyperlink{classEdge}{bool}}}]{parking }\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classLocation}{Location} object with the specified name, code, id, and parking availability. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The name of the location. \\
+\hline
+{\em code} & The code associated with the location. \\
+\hline
+{\em id} & The unique identifier for the location. \\
+\hline
+{\em parking} & Indicates if parking is available at the location (true if available, false otherwise). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLocation_ab72a2e9cf5f4165f401d57cf99eb5f28}\label{classLocation_ab72a2e9cf5f4165f401d57cf99eb5f28} 
+\index{Location@{Location}!getCode@{getCode}}
+\index{getCode@{getCode}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily std\+::string Location\+::get\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves the code of the location. 
+
+\begin{DoxyReturn}{Returns}
+The code associated with the location. 
+\end{DoxyReturn}
+\Hypertarget{classLocation_a8ee8524c351b20c7afe6127b6ecb847b}\label{classLocation_a8ee8524c351b20c7afe6127b6ecb847b} 
+\index{Location@{Location}!getId@{getId}}
+\index{getId@{getId}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{int}} Location\+::get\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves the unique identifier for the location. 
+
+\begin{DoxyReturn}{Returns}
+The id of the location. 
+\end{DoxyReturn}
+\Hypertarget{classLocation_aaedb2823c1fbb3abc28971d9be5b002e}\label{classLocation_aaedb2823c1fbb3abc28971d9be5b002e} 
+\index{Location@{Location}!getName@{getName}}
+\index{getName@{getName}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily std\+::string Location\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves the name of the location. 
+
+\begin{DoxyReturn}{Returns}
+The name of the location. 
+\end{DoxyReturn}
+\Hypertarget{classLocation_ae9aedac0bccd95e58d89f7b62cfdb802}\label{classLocation_ae9aedac0bccd95e58d89f7b62cfdb802} 
+\index{Location@{Location}!getParking@{getParking}}
+\index{getParking@{getParking}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{getParking()}{getParking()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{bool}} Location\+::get\+Parking (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if parking is available at the location. 
+
+\begin{DoxyReturn}{Returns}
+True if parking is available, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classLocation_a0c99c1e65cc6607121da4abdb4894b74}\label{classLocation_a0c99c1e65cc6607121da4abdb4894b74} 
+\index{Location@{Location}!operator==@{operator==}}
+\index{operator==@{operator==}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{bool}} Location\+::operator== (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Compares two \doxylink{classLocation}{Location} objects for equality. 
+
+Two locations are considered equal if they share the same id or code.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The other \doxylink{classLocation}{Location} object to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the locations are equal, false otherwise. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classLocation_a08ff109b458ae282dfbb27e24fb771fb}\label{classLocation_a08ff109b458ae282dfbb27e24fb771fb} 
+\index{Location@{Location}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Location@{Location}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream \& \mbox{\hyperlink{classEdge}{operator}}$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&}]{d }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Overloaded output stream operator for printing \doxylink{classLocation}{Location} details. 
+
+Formats the location details for easy reading, including its name, id, code, and parking availability.
+
+
+\begin{DoxyParams}{Parameters}
+{\em os} & The output stream. \\
+\hline
+{\em d} & The \doxylink{classLocation}{Location} object to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream with the \doxylink{classLocation}{Location} details appended.
+\end{DoxyReturn}
+Formats the location details for easy reading, including its name, id, code, and parking availability.
+
+
+\begin{DoxyParams}{Parameters}
+{\em os} & The output stream. \\
+\hline
+{\em l} & The \doxylink{classLocation}{Location} object to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream with the \doxylink{classLocation}{Location} details appended. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Location_8h}{Location.\+h}}\item 
+src/\mbox{\hyperlink{Location_8cpp}{Location.\+cpp}}\end{DoxyCompactItemize}

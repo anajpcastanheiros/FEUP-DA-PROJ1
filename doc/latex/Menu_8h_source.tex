@@ -1,0 +1,44 @@
+\doxysection{Menu.\+h}
+\hypertarget{Menu_8h_source}{}\label{Menu_8h_source}\index{src/Menu.h@{src/Menu.h}}
+\mbox{\hyperlink{Menu_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MENU\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MENU\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Data_8h}{Data.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RoutePlanner_8h}{RoutePlanner.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{BatchMode_8h}{BatchMode.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMenu}{Menu}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{classMenu_ad466dd83355124a6ed958430450bfe94}{Menu}}();}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classMenu_af93a970cdfec463a8cb25ca65bf51da5}{run}}();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classMenu_abd77dedc8bc05dc8a86a10ae11535e65}{selectTypeOfMenu}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_a64f6e185f9c1c3b31815daf4d5cffb64}{modeChoice}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_ab7f8f78ac7f024a1c0519902a626faae}{drivingModeFunctions}}();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_a58c7dbb3111d67e0357e419e3b7ab1e2}{execDriveMode}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_aee3ef395ed093a9307e59540be8ffcad}{execRestrictedMode}}();}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_a1e5e663b98b63ce2d8f67bc9edf1a112}{execEnvironmentallyFriendlyMode}}();}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_af4ebb146a8eb3bb6ddaf20cd4fa307f0}{execApproximateSolution}}(\mbox{\hyperlink{classData}{Data}}\ \mbox{\hyperlink{classMenu_a845463143b9b53d30ae5a625c141472d}{data}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{source}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{target}},\ \textcolor{keyword}{const}\ std::vector<int>\&\ \mbox{\hyperlink{classEdge}{avoidNodes}},\ \textcolor{keyword}{const}\ std::vector<std::pair<int,\ int>>\&\ \mbox{\hyperlink{classEdge}{avoidEdges}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{maxWalkTime}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{errortype}});}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00090\ \ \ \ \ std::pair<int,\ int>\ \mbox{\hyperlink{classMenu_ad6579a8516f404431f15ec54fe476482}{getSource\_Destination}}();}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMenu_a11dcb4ffbe01495c120ae793105c8b11}{getAvoidData}}(std::vector<int>\&\ \mbox{\hyperlink{classEdge}{avoidNodes}},}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<std::pair<int,\ int>>\&\ \mbox{\hyperlink{classEdge}{avoidSegments}},}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\&\ \mbox{\hyperlink{classEdge}{includeNode}});}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{classData}{Data}}\ \mbox{\hyperlink{classMenu_a845463143b9b53d30ae5a625c141472d}{data}};\ }
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{classRoutePlanner}{RoutePlanner}}\ \mbox{\hyperlink{classMenu_a143bce2bb6e0ba6d0e37a0c43c81f10d}{routePlanner}};\ }
+\DoxyCodeLine{00106\ \ \ \ \ \mbox{\hyperlink{classBatchMode}{BatchMode}}\ \mbox{\hyperlink{classMenu_acc104241664b415969fae63d4cb8134d}{batchMode}};\ }
+\DoxyCodeLine{00107\ \};}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MENU\_H}}
+
+\end{DoxyCode}

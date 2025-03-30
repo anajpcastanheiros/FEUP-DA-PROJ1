@@ -1,0 +1,171 @@
+\doxysection{Data Class Reference}
+\hypertarget{classData}{}\label{classData}\index{Data@{Data}}
+
+
+Handles the loading of location and distance data into a graph structure.  
+
+
+
+
+{\ttfamily \#include $<$Data.\+h$>$}
+
+
+
+Collaboration diagram for Data\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{classData__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classData_af11f741cb7f587e2e495452a8905a22a}{Data}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classData}{Data} object and initializes the graph by loading locations and distances. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classData_a68b7763e96a2358930b3c8c70ca74a97}{load\+Locations}} (\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&\mbox{\hyperlink{classEdge}{filename}})
+\begin{DoxyCompactList}\small\item\em Loads location data from a CSV file and populates the graph with location vertices. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classData_ac88c52438d9a5ec446c47427bf3bc76c}{load\+Distances}} (\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&\mbox{\hyperlink{classEdge}{filename}})
+\begin{DoxyCompactList}\small\item\em Loads distance data from a CSV file and adds edges to the graph. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \mbox{\hyperlink{classData_abe5e39f5ad4352329f6f0f6cad524314}{get\+\_\+graph}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the graph containing location vertices and edges. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classData_a38d01ef03b280475d4bb66157898d3be}{get\+\_\+locations\+\_\+by\+\_\+id}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves a map of location vertices indexed by their unique id. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classData_a6fb3d74b9d9c443622ee335e08cc14ff}{reset\+Graph}} ()
+\begin{DoxyCompactList}\small\item\em Resets the graph by clearing distances, paths, and visited status for all vertices. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles the loading of location and distance data into a graph structure. 
+
+Responsible for loading location and distance data, and managing the graph of locations.
+
+This class is responsible for reading location data and distance data from CSV files and storing them in a graph. The locations are stored as vertices, and the distances between locations are represented as bidirectional edges with driving and walking weights.
+
+The {\ttfamily \doxylink{classData}{Data}} class handles the loading of location and distance data from CSV files, storing the information in a graph. It provides access to the graph and allows for resetting the graph\textquotesingle{}s state for pathfinding or other operations. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classData_af11f741cb7f587e2e495452a8905a22a}\label{classData_af11f741cb7f587e2e495452a8905a22a} 
+\index{Data@{Data}!Data@{Data}}
+\index{Data@{Data}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{Data()}{Data()}}
+{\footnotesize\ttfamily Data\+::\+Data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classData}{Data} object and initializes the graph by loading locations and distances. 
+
+This constructor loads the location data and distance data from predefined CSV files (LOCATIONS and DISTANCES), initializing the graph and mapping locations by their id and code. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classData_abe5e39f5ad4352329f6f0f6cad524314}\label{classData_abe5e39f5ad4352329f6f0f6cad524314} 
+\index{Data@{Data}!get\_graph@{get\_graph}}
+\index{get\_graph@{get\_graph}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{get\_graph()}{get\_graph()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ Data\+::get\+\_\+graph (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Retrieves the graph containing location vertices and edges. 
+
+Retrieves the graph containing location vertices and their edges.
+
+\begin{DoxyReturn}{Returns}
+The graph that represents the locations and their distances.
+
+The graph representing the locations and their distances. 
+\end{DoxyReturn}
+\Hypertarget{classData_a38d01ef03b280475d4bb66157898d3be}\label{classData_a38d01ef03b280475d4bb66157898d3be} 
+\index{Data@{Data}!get\_locations\_by\_id@{get\_locations\_by\_id}}
+\index{get\_locations\_by\_id@{get\_locations\_by\_id}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{get\_locations\_by\_id()}{get\_locations\_by\_id()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{unordered\+\_\+map}}$<$ \mbox{\hyperlink{classEdge}{int}}, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classLocation}{Location}} $>$ \texorpdfstring{$\ast$}{*} $>$ Data\+::get\+\_\+locations\+\_\+by\+\_\+id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Retrieves a map of location vertices indexed by their unique id. 
+
+Retrieves a map of location vertices indexed by their id.
+
+\begin{DoxyReturn}{Returns}
+A map associating location ids with their corresponding vertex pointers.
+
+A map that associates location ids with their corresponding vertex pointers. 
+\end{DoxyReturn}
+\Hypertarget{classData_ac88c52438d9a5ec446c47427bf3bc76c}\label{classData_ac88c52438d9a5ec446c47427bf3bc76c} 
+\index{Data@{Data}!loadDistances@{loadDistances}}
+\index{loadDistances@{loadDistances}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{loadDistances()}{loadDistances()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Data\+::load\+Distances (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&}]{filename }\end{DoxyParamCaption})}
+
+
+
+Loads distance data from a CSV file and adds edges to the graph. 
+
+Loads distance data from a CSV file and adds bidirectional edges to the graph.
+
+This method reads distance data from the specified CSV file and adds bidirectional edges between the locations in the graph. The distances are added as driving and walking weights.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The name of the CSV file containing the distance data.\\
+\hline
+\end{DoxyParams}
+This method reads a CSV file containing the distance data between locations, parses the driving and walking distances, and adds the corresponding edges between the location vertices.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The name of the CSV file containing the distance data. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classData_a68b7763e96a2358930b3c8c70ca74a97}\label{classData_a68b7763e96a2358930b3c8c70ca74a97} 
+\index{Data@{Data}!loadLocations@{loadLocations}}
+\index{loadLocations@{loadLocations}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{loadLocations()}{loadLocations()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Data\+::load\+Locations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&}]{filename }\end{DoxyParamCaption})}
+
+
+
+Loads location data from a CSV file and populates the graph with location vertices. 
+
+Loads location data from a CSV file and adds locations to the graph.
+
+This method reads location data from the specified CSV file, creates {\ttfamily \doxylink{classLocation}{Location}} objects from the data, and adds them to the graph as vertices.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The name of the CSV file containing the location data.\\
+\hline
+\end{DoxyParams}
+This method reads a CSV file containing location data, parses each location\textquotesingle{}s name, id, code, and parking availability, and adds the corresponding {\ttfamily \doxylink{classLocation}{Location}} objects as vertices to the graph.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The name of the CSV file containing the location data. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classData_a6fb3d74b9d9c443622ee335e08cc14ff}\label{classData_a6fb3d74b9d9c443622ee335e08cc14ff} 
+\index{Data@{Data}!resetGraph@{resetGraph}}
+\index{resetGraph@{resetGraph}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{resetGraph()}{resetGraph()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEdge}{void}} Data\+::reset\+Graph (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Resets the graph by clearing distances, paths, and visited status for all vertices. 
+
+Resets the graph\textquotesingle{}s distances, paths, and visited status.
+
+This method is used to reset the state of the graph\textquotesingle{}s vertices, preparing it for another round of search or pathfinding operations.
+
+This method resets the distance, path, and visited status for all vertices in the graph, effectively clearing any previous search or pathfinding information. \texorpdfstring{$<$}{<} Reset distance to infinity.
+
+\texorpdfstring{$<$}{<} Reset the path.
+
+\texorpdfstring{$<$}{<} Mark as unvisited.
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Data_8h}{Data.\+h}}\item 
+src/\mbox{\hyperlink{Data_8cpp}{Data.\+cpp}}\end{DoxyCompactItemize}

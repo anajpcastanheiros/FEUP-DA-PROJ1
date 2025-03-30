@@ -1,0 +1,41 @@
+\doxysection{src/\+Location.cpp File Reference}
+\hypertarget{Location_8cpp}{}\label{Location_8cpp}\index{src/Location.cpp@{src/Location.cpp}}
+{\ttfamily \#include "{}Location.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+Include dependency graph for Location.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{Location_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{Location_8cpp_a41283d06cac41580360d04369b1e09b3}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{classEdge}{os}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&\mbox{\hyperlink{classEdge}{l}})
+\begin{DoxyCompactList}\small\item\em Overloaded output stream operator for printing \doxylink{classLocation}{Location} details. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Location_8cpp_a41283d06cac41580360d04369b1e09b3}\label{Location_8cpp_a41283d06cac41580360d04369b1e09b3} 
+\index{Location.cpp@{Location.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Location.cpp@{Location.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily std\+::ostream \& \mbox{\hyperlink{classEdge}{operator}}$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classLocation}{Location}} \&}]{l }\end{DoxyParamCaption})}
+
+
+
+Overloaded output stream operator for printing \doxylink{classLocation}{Location} details. 
+
+Formats the location details for easy reading, including its name, id, code, and parking availability.
+
+
+\begin{DoxyParams}{Parameters}
+{\em os} & The output stream. \\
+\hline
+{\em l} & The \doxylink{classLocation}{Location} object to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream with the \doxylink{classLocation}{Location} details appended. 
+\end{DoxyReturn}
