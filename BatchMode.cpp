@@ -1,11 +1,35 @@
 #include "BatchMode.h"
 #include "RoutePlanner.h"
 
+/**
+ * @brief BatchMode constructor
+ *
+ * Initializes the `Data` and `RoutePlanner` objects used in the batch mode operations.
+ *
+ * @return None
+ */
 
 BatchMode::BatchMode(){
-    data = Data();
-    routePlanner = RoutePlanner();
+    data = Data(); /**< Initializes the data object (stores the graph and data) */
+    routePlanner = RoutePlanner(); /**< Initializes the route planner object (handles route calculations) */
 }
+
+/**
+ * @brief Processes the batch input file and executes corresponding route planning based on the input.
+ *
+ * This function opens the input file, reads the parameters, and then based on the mode
+ * selected (driving or walking), it calls the corresponding functions (e.g., `BatchDriving`, `BatchDriveWalking`).
+ * The result is written to the output file.
+ *
+ * @param inputFile The path to the input file that defines the parameters for route planning.
+ * @param outputFile The path to the output file where the results will be written.
+ *
+ * @return None
+ *
+ * @note Time Complexity:
+ * - Reading the input file: O(n), where n is the number of lines in the input file.
+ * - The overall complexity is determined by the batch mode processing function (e.g., `BatchDriving`, `BatchDriveWalking`).
+ */
 
 void BatchMode::processBatchFile(const std::string &inputFile, const std::string &outputFile) {
     std::ifstream input(inputFile);
@@ -21,7 +45,7 @@ void BatchMode::processBatchFile(const std::string &inputFile, const std::string
         return;
     }
 
-    // If we dont have [&], the lambda wont be able to access or modify the outer variables
+     // Lambda functions to handle batch file parsing and assigning values to member variables
     std::unordered_map<std::string, std::function<void(const std::string&)>> handlers = {
         {"Mode", [&](const std::string& v) {
             this->Mode = v;
@@ -36,6 +60,7 @@ void BatchMode::processBatchFile(const std::string &inputFile, const std::string
             this->MaxWalkTime = std::stoi(v);
         }},
         {"AvoidNodes", [&](const std::string& v) {
+            // Function to parse and store AvoidSegments (pairs of nodes)
             std::string s = "";
             for (char e : v) {
                 if (e != ',') {
@@ -111,12 +136,27 @@ void BatchMode::processBatchFile(const std::string &inputFile, const std::string
         }
     }
 
+    // Depending on the mode, execute appropriate function to handle route planning
     if(this->Mode == "driving") BatchDriving(output);
     else BatchDriveWalking(output);
+
 
     input.close();
     output.close();
 }
+/**
+ * @brief Processes the driving route and writes the result to the output file.
+ *
+ * This function calculates both the best and alternative driving routes and writes the results to the output file.
+ * It handles the basic route planning and the restricted mode if nodes or segments need to be avoided.
+ *
+ * @param output The output file stream where the results are written.
+ *
+ * @return None
+ *
+ * @note Time Complexity:
+ * - Dijkstra’s algorithm: **O(V log V + E log V)** where V is the number of vertices (locations) and E is the number of edges (paths).
+ */
 
 void BatchMode::BatchDriving(std::ofstream &output){
     output << "Source:" << this->Source << std::endl;
@@ -149,7 +189,7 @@ void BatchMode::BatchDriving(std::ofstream &output){
             }
         }
 
-        if (pair.first.size() <= 1) {       //REVER -> empty não funcionava no alternative
+        if (pair.first.size() <= 1) {
             output << "none" << endl;
             return;
         }
@@ -197,6 +237,20 @@ void BatchMode::BatchDriving(std::ofstream &output){
     output << endl;
     data.resetGraph();
 }
+/**
+ * @brief Executes the environmentally friendly route planning, providing an approximate solution.
+ *
+ * This function calculates routes that avoid specific nodes or segments, considering a maximum walking time.
+ * It generates multiple solutions based on different error types and writes the results to the output file.
+ *
+ * @param errortype The type of error used to adjust the avoidance of nodes and segments.
+ * @param output The output file stream where the results are written.
+ *
+ * @return None
+ *
+ * @note Time Complexity:
+ * - For each route calculation: **O(V log V + E log V)** where V is the number of vertices and E is the number of edges.
+ */
 
 void BatchMode::execApproximateSolution(int errortype, std::ofstream &output) {
     vector<EcoRouteResult> results;
@@ -262,6 +316,19 @@ void BatchMode::execApproximateSolution(int errortype, std::ofstream &output) {
 
     }
 }
+/**
+ * @brief Handles the batch process for driving and walking routes, calculating the paths and writing them to the output file.
+ *
+ * This function processes driving and walking routes with constraints (e.g., maximum walk time) and outputs the results.
+ *
+ * @param output The output file stream where the results are written.
+ *
+ * @return None
+ *
+ * @note Time Complexity:
+ * - Environmentally friendly route planning with constraints: **O(V log V + E log V)** where V is the number of vertices and E is the number of edges.
+ */
+
 
 void BatchMode::BatchDriveWalking(std::ofstream &output){
     EcoRouteResult result = routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, this->Source, this->Destination, this->AvoidNodes, this->AvoidSegments, this->MaxWalkTime);

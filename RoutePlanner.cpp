@@ -66,6 +66,8 @@ pair<vector<int>,vector<int>> RoutePlanner::execIndependentRoutePlanning(Data da
     for (auto v : g.getVertexSet()) {
         v->setVisited(false);
     }
+
+    // Find the best route
     auto bestPath = dijkstra(g,source,target,data.get_locations_by_id());
 
     for (int i = 1; i < bestPath.size() - 1; i++) {
@@ -75,6 +77,7 @@ pair<vector<int>,vector<int>> RoutePlanner::execIndependentRoutePlanning(Data da
         }
     }
 
+    // Find the second-best route (can avoid nodes from bestPath)
     auto secondBestPath = dijkstra(g,source,target,data.get_locations_by_id());
 
     return  {bestPath,secondBestPath};
@@ -214,7 +217,6 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
         v->setVisited(false);
     }
 
-    //Todos os parking nodes
     std::unordered_map<int, Vertex<Location>*> parkingNodesMap;
     for (auto &location : data.get_locations_by_id()) {
         if (location.second->getParking() && find(avoidNodes.begin(), avoidNodes.end(), location.first) == avoidNodes.end()) {
@@ -230,7 +232,6 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
     }
 
     vector<int> bestPath;
-    vector<int> bestTime_parkingNode(3,0);   //[0] = drive_time, [1] = walk_time, [2] = parkingNode
     int smallestTravelTime = INT_MAX;
     int biggestWalkTime = -1;
 

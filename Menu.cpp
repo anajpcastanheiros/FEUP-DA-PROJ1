@@ -8,15 +8,53 @@
 #include <utility>
 #include "Data.h"
 
+/**
+ * @brief Constructs the Menu object and initializes the internal data structures.
+ *
+ * @note Time complexity: O(N + M), where N is the number of locations, and M is the number of distances loaded.
+ */
 Menu::Menu() {
-    data = Data();
+    data = Data();  // Load locations and distances
     routePlanner = RoutePlanner();
     batchMode = BatchMode();
 }
 
+/**
+ * @brief Starts the GPS application and handles the main menu loop.
+ * @return 0 on exit.
+ *
+ * @note Time complexity: O(U), where U is the number of user interactions in the loop.
+ */
+int Menu::run() {
+    int option = selectTypeOfMenu();
+    std::string inputFile = "../Data/input.txt";
+    std::string outputFile = "../Data/output.txt";
+
+    while(option != 0){
+        switch(option){
+            case 1:
+                modeChoice();
+                break;
+            case 2:
+                batchMode.processBatchFile(inputFile, outputFile);
+                std::cout << "Done! Check your output.txt file!" << std::endl;
+                break;
+            default:
+                std::cout << "Invalid option, try again" << std::endl;
+        }
+        option = selectTypeOfMenu();
+    }
+    return 0;
+}
+
+/**
+ * @brief Displays the entry point menu and gets the user’s choice.
+ * @return The selected menu option.
+ *
+ * @note Time complexity: O(1).
+ */
 int Menu::selectTypeOfMenu() {
     int choice;
-
     std::cout << "Welcome to our GPS! Please choose your mode:" << std::endl;
     std::cout << "1. Terminal" << std::endl;
     std::cout << "2. Input file" << std::endl;
@@ -27,85 +65,70 @@ int Menu::selectTypeOfMenu() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     if (std::cin.fail()) {
-        std::cin.clear();  // Clear error flag
-        std::cin.ignore(1000, '\n');  // Ignore incorrect input
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
         std::cout << "Invalid choice. Please enter a number (1-3)." << std::endl;
     }
     return choice;
 }
 
-int Menu::run() {
-    int option = selectTypeOfMenu();
-    std::string inputFile = "/input.txt";
-    std::string outputFile = "/output.txt";
-
-    while(option != 0){
-        switch(option){
-            case 1:
-                modeChoice();
-            break;
-            case 2:
-                batchMode.processBatchFile(inputFile, outputFile);
-                cout << "Done! Check your output.txt file!" << endl;
-            break;
-            default:
-                std::cout << "Invalid option try again" << std::endl;
-        }
-        option = selectTypeOfMenu();
-    }
-    return 0;
-}
-
+/**
+ * @brief Prompts the user to select between driving and eco-friendly route modes.
+ *
+ * @note Time complexity: O(1) for menu logic.
+ */
 void Menu::modeChoice() {
     int choice;
-
     std::cout << "1. Driving" << std::endl;
     std::cout << "2. Driving and Walking" << std::endl;
     std::cout << "0. Back" << std::endl;
-
     std::cout << "Enter your choice: ";
     std::cin >> choice;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     if (std::cin.fail()) {
-        std::cin.clear();  // Clear error flag
-        std::cin.ignore(1000, '\n');  // Ignore incorrect input
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
         std::cout << "Invalid choice. Please enter a number (1-3)." << std::endl;
         modeChoice();
     }
 
     switch (choice) {
         case 1:
-            cout << "Mode:driving" << std::endl;
+            std::cout << "Mode: driving" << std::endl;
             drivingModeFunctions();
-        break;
+            break;
         case 2:
-            cout << "Mode:driving-walking" << std::endl;
+            std::cout << "Mode: driving-walking" << std::endl;
             execEnvironmentallyFriendlyMode();
-        break;
+            break;
         case 0:
-            cout << "Going Back ..." << std::endl;
+            std::cout << "Going Back ..." << std::endl;
             break;
         default:
             std::cout << "Invalid choice, please try again." << std::endl;
-        modeChoice();
+            modeChoice();
     }
 }
 
+/**
+ * @brief Displays and handles sub-options for driving mode planning.
+ *
+ * @note Time complexity: O(1) — minimal overhead for input handling.
+ */
+
 void Menu::drivingModeFunctions() {
     int choice;
-
     std::cout << "1. Independent Route Planning" << std::endl;
     std::cout << "2. Restricted Route Planning" << std::endl;
     std::cout << "0. Go Back" << std::endl;
-
     std::cout << "Enter your choice: ";
     std::cin >> choice;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     if (std::cin.fail()) {
-        std::cin.clear();  // Clear error flag
-        std::cin.ignore(1000, '\n');  // Ignore incorrect input
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
         std::cout << "Invalid choice. Please enter a number (1-3)." << std::endl;
         drivingModeFunctions();
     }
@@ -113,7 +136,7 @@ void Menu::drivingModeFunctions() {
     switch (choice) {
         case 1:
             execDriveMode();
-        break;
+            break;
         case 2:
             execRestrictedMode();
             break;
@@ -121,13 +144,18 @@ void Menu::drivingModeFunctions() {
             break;
         default:
             std::cout << "Invalid choice, please try again." << std::endl;
-        drivingModeFunctions();
+            drivingModeFunctions();
     }
 }
 
+/**
+ * @brief Executes independent route planning and displays the best and alternative driving routes.
+ *
+ * @note Time complexity: O((V + E) * log(V)), due to the two Dijkstra calls in `execIndependentRoutePlanning`.
+ */
 void Menu::execDriveMode() {
     auto source_dest = getSource_Destination();
-    auto pair = routePlanner.execIndependentRoutePlanning(data, source_dest.first,source_dest.second);
+    auto pair = routePlanner.execIndependentRoutePlanning(data, source_dest.first, source_dest.second);
 
     int total = 0;
     for (int i = 0; i < pair.first.size() - 1; i++) {
@@ -135,8 +163,7 @@ void Menu::execDriveMode() {
         int v2 = pair.first[i + 1];
         for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
             if (edge->getDest()->getInfo().getId() == v2) {
-                auto e = edge->getWeight();
-                total += e;
+                total += edge->getWeight();
                 break;
             }
         }
@@ -155,40 +182,45 @@ void Menu::execDriveMode() {
     }
 
     if (pair.first.size() <= 1) {
-        cout << "none" << endl;
+        std::cout << "none" << std::endl;
         return;
     }
 
-    cout << "BestDrivingRoute:";
+    std::cout << "BestDrivingRoute:";
     for (int i = 0; i < pair.first.size(); i++) {
-        cout << pair.first[i];
+        std::cout << pair.first[i];
         if (i != pair.first.size() - 1) {
-            cout << ",";
+            std::cout << ",";
         }
         else {
             std::cout << "(" << total << ")\n";
         }
     }
-    cout << "AlternativeDrivingRoute:";
+    std::cout << "AlternativeDrivingRoute:";
     if (pair.second.size() <= 1) {
-        cout << "none" << endl;
+        std::cout << "none" << std::endl;
         return;
     }
     for (int i = 0; i < pair.second.size(); i++) {
-        cout << pair.second[i];
+        std::cout << pair.second[i];
         if (i != pair.second.size() - 1) {
-            cout << ",";
+            std::cout << ",";
         }
         else {
             std::cout << "(" << total_t << ")\n";
         }
     }
 
-    cout << endl;
+    std::cout << std::endl;
 
     data.resetGraph();
 }
 
+/**
+ * @brief Executes restricted route planning with avoid lists and optional node inclusion.
+ *
+ * @note Time complexity: O(k * (V + E) * log(V)), where k is the number of Dijkstra calls.
+ */
 void Menu::execRestrictedMode() {
     auto source_dest = getSource_Destination();
 
@@ -205,7 +237,7 @@ void Menu::execRestrictedMode() {
         for (size_t i = 0; i < result.path.size(); ++i) {
             std::cout << result.path[i];
             if (i != result.path.size() - 1) {
-                std::cout << ",";  // Add commas between IDs
+                std::cout << ",";
             }
         }
         std::cout << "(" << result.drive_time << ")\n";
@@ -216,10 +248,20 @@ void Menu::execRestrictedMode() {
     data.resetGraph();
 }
 
-void Menu::execApproximateSolution(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime, int errortype) {
+/**
+ * @brief Executes an approximate solution for environmentally-friendly route planning.
+ *
+ * This method tries to find the best route with approximations when necessary.
+ *
+ * @note Time complexity: O(p * (V + E) * log(V)), where p is the number of parking nodes evaluated.
+ */
+void Menu::execApproximateSolution(Data data, int source, int target,
+                                    const std::vector<int>& avoidNodes,
+                                    const std::vector<std::pair<int, int>>& avoidEdges,
+                                    int maxWalkTime, int errortype) {
     vector<EcoRouteResult> results;
     if (errortype == 0) {
-        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, avoidNodes, avoidEdges,1000));
+        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, avoidNodes, avoidEdges, 1000));
 
         std::vector<int> updatedAvoidNodes = avoidNodes;
         std::vector<std::pair<int, int>> updatedAvoidEdges = avoidEdges;
@@ -234,7 +276,7 @@ void Menu::execApproximateSolution(Data data, int source, int target, const std:
     }
     else if (errortype == 1) {
         vector<int> emptyNodes;
-        vector<pair<int,int>> emptyEdges;
+        vector<pair<int, int>> emptyEdges;
         results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, emptyNodes, emptyEdges, maxWalkTime));
         results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, emptyNodes, emptyEdges, maxWalkTime));
     }
@@ -276,23 +318,29 @@ void Menu::execApproximateSolution(Data data, int source, int target, const std:
 
             std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
         }
-
     }
 }
 
+/**
+ * @brief Executes the environmentally-friendly mixed-mode planning (driving + walking).
+ *
+ * This method finds an eco-friendly route considering both driving and walking times,
+ * and includes parking options where available.
+ *
+ * @note Time complexity: O(p * (V + E) * log(V)), where p is the number of parking nodes evaluated.
+ */
 void Menu::execEnvironmentallyFriendlyMode() {
     auto source_dest = getSource_Destination();
 
     int maxWalkTime = 0;
     std::cout << "MaxWalkTime:";
 
-    cin >> maxWalkTime;
+    std::cin >> maxWalkTime;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     std::vector<int> avoidNodes;
     std::vector<std::pair<int, int>> avoidEdges;
     int includeNode = -1;
-    //check if this is right
 
     getAvoidData(avoidNodes, avoidEdges, includeNode);
 
@@ -301,7 +349,6 @@ void Menu::execEnvironmentallyFriendlyMode() {
     if (!result.path.empty()) {
 
         int parkingNode = result.parkingNode;
-
 
         std::cout << "DrivingRoute:";
         for (size_t i = 0; i < result.path.size(); ++i) {
@@ -331,17 +378,15 @@ void Menu::execEnvironmentallyFriendlyMode() {
                 break;
             }
         }
-        std::cout << "(" << result.walk_time << ")\n";  // Print the walk time
+        std::cout << "(" << result.walk_time << ")\n";
 
         std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
 
     } else {
-
-
-        std::cout << "DrivingRoute:" << endl;
-        std::cout << "ParkingNode:" << endl;
-        std::cout << "WalkingRoute:" << endl;
-        std::cout << "TotalTime:" << endl;
+        std::cout << "DrivingRoute:\n";
+        std::cout << "ParkingNode:\n";
+        std::cout << "WalkingRoute:\n";
+        std::cout << "TotalTime:\n";
         std::cout << result.error_message.first << std::endl;
         data.resetGraph();
     }
@@ -349,7 +394,12 @@ void Menu::execEnvironmentallyFriendlyMode() {
     data.resetGraph();
 }
 
-
+/**
+ * @brief Prompts the user to enter source and destination IDs.
+ * @return A pair of integers representing source and destination vertex IDs.
+ *
+ * @note Time complexity: O(1), as it only involves parsing user input.
+ */
 pair<int,int> Menu::getSource_Destination() {
     int sourceId,destId;
 
@@ -379,7 +429,14 @@ pair<int,int> Menu::getSource_Destination() {
     return {sourceId,destId};
 }
 
-
+/**
+ * @brief Prompts the user for avoid-nodes, avoid-segments, and include-node inputs.
+ * @param avoidNodes Vector to fill with IDs of nodes to avoid.
+ * @param avoidSegments Vector to fill with (from, to) edge pairs to avoid.
+ * @param includeNode ID of node to include in the route (or -1 if none).
+ *
+ * @note Time complexity: O(A + S), where A is the number of avoid nodes and S is the number of avoid segments.
+ */
 void Menu::getAvoidData(std::vector<int>& avoidNodes,
                         std::vector<std::pair<int, int>>& avoidEdges,
                         int& includeNode) {
@@ -387,7 +444,6 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
     avoidEdges.clear();
 
     std::string line;
-
 
     std::cout << "Enter AvoidNodes:";
     std::getline(std::cin, line);
@@ -399,7 +455,6 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
                 avoidNodes.push_back(std::stoi(token));
         }
     }
-
 
     std::cout << "Enter AvoidSegments:";
     std::getline(std::cin, line);
@@ -422,7 +477,6 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
         }
     }
 
-
     if (includeNode != -1) {
         std::cout << "Enter IncludeNode:";
         std::getline(std::cin, line);
@@ -433,3 +487,4 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
         }
     }
 }
+
