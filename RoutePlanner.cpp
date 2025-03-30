@@ -86,11 +86,11 @@ pair<vector<int>,vector<int>> RoutePlanner::execIndependentRoutePlanning(Data da
     return  {bestPath,secondBestPath};
 }
 
-pair<vector<int>, vector<int>> RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int target,
-                                                                         const std::vector<int> &avoidNodes,
-                                                                         const std::vector<std::pair<int, int> > &
-                                                                         avoidEdges,
-                                                                         int includeNode, bool isDriving = true) {
+EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int target,
+                                                         const std::vector<int> &avoidNodes,
+                                                         const std::vector<std::pair<int, int> > &
+                                                         avoidEdges,
+                                                         int includeNode, bool isDriving = true) {
     Graph<Location> g = data.get_graph();
 
     // Reset all visited flags
@@ -146,9 +146,12 @@ pair<vector<int>, vector<int>> RoutePlanner::execRestrictedRoutePlanning(Data da
     }
 
     //adicionar flag para parar no parkingNode e mudar para walking
+    /*
     int total_drive = 0;
     int total_walk = 0;
     vector<int> times_parkingNode(3,0);
+    */
+    EcoRouteResult result;
 
     // Find the index of the includeNode in path1 (only if isDriving is false)
     int includeNodeIndex = (isDriving) ? -1 : std::find(path1.begin(), path1.end(), includeNode) - path1.begin();
@@ -160,13 +163,13 @@ pair<vector<int>, vector<int>> RoutePlanner::execRestrictedRoutePlanning(Data da
             if (edge->getDest()->getInfo().getId() == v2) {
                 if (isDriving) {
                     // Case 1: Both segments are driving
-                    total_drive += edge->getWeight();
+                    result.drive_time += edge->getWeight();
                 } else {
                     // Case 2: First part is driving, second part is walking
                     if (i < includeNodeIndex) {
-                        total_drive += edge->getWeight();
+                        result.drive_time += edge->getWeight();
                     } else {
-                        total_walk += edge->getWeight(false);
+                        result.walk_time += edge->getWeight(false);
                     }
                 }
                 break;
@@ -174,12 +177,10 @@ pair<vector<int>, vector<int>> RoutePlanner::execRestrictedRoutePlanning(Data da
         }
     }
 
-    //segmentation fault here
-    times_parkingNode[0] = total_drive;
-    times_parkingNode[1] = total_walk;
-    times_parkingNode[2] = includeNode;
+    result.path = path1;
+    result.parkingNode = includeNode;
 
-    return {times_parkingNode, path1};
+    return result;
 
 }
 
@@ -233,7 +234,7 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
 }
 
 
-pair<vector<int>, vector<int>> RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime) {
+EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime) {
     // era pair<vector<int>, int>
     Graph<Location> g = data.get_graph();
     // pair<vector<int>, int> p;
@@ -272,32 +273,37 @@ pair<vector<int>, vector<int>> RoutePlanner::execEnvironmentallyFriendlyRoutePla
     int smallestTravelTime = INT_MAX;
     int biggestWalkTime = -1;
 
-    //[drive_time, walk_time, parkingNode] , path
-    pair<vector<int>, vector<int>> path;
+    EcoRouteResult result;
 
     for (auto &node : targetParkingNodes){
-        path = execRestrictedRoutePlanning(data, source, target, avoidNodes, avoidEdges, node.first, false);
+        EcoRouteResult current_route = execRestrictedRoutePlanning(data, source, target, avoidNodes, avoidEdges, node.first, false);
 
-        // < travel time, if =  > walk_time
+        // < travel time, if =  > bro walk_time
 
-        int totalTravelTime = path.first[0] + path.first[1];
+        int totalTravelTime = current_route.drive_time + current_route.walk_time;
+
+        bool updateResult = false;
 
         if (totalTravelTime < smallestTravelTime) {
-            bestTime_parkingNode = path.first;
-            smallestTravelTime = totalTravelTime;
-            bestPath = path.second;
+            updateResult = true;
         }
         else if (totalTravelTime == smallestTravelTime) {
-            if (path.first[1] > biggestWalkTime) {
-                biggestWalkTime = path.first[1];
-                bestTime_parkingNode = path.first;
-                bestPath = path.second;
+            if (current_route.walk_time > biggestWalkTime) {
+                updateResult = true;
             }
-            //bestTime_parkingNode[1] = biggestWalkTime;
+        }
+
+        if (updateResult) {
+            result.drive_time = current_route.drive_time;
+            result.walk_time = current_route.walk_time;
+            result.parkingNode = node.first;
+            result.path = current_route.path;
+            smallestTravelTime = totalTravelTime;  // Update the smallest travel time
+            biggestWalkTime = current_route.walk_time;  // Update the biggest walk time if necessary
         }
 
     }
 
-    return {bestTime_parkingNode, bestPath};
+    return result;
 
 }

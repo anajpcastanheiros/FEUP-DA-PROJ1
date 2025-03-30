@@ -16,19 +16,29 @@
 
 using namespace std;
 
-using namespace std;
+struct EcoRouteResult {
+    int error;           // if =0 means success, else error
+    int drive_time;
+    int walk_time;
+    int parkingNode;
+    std::vector<int> path;
+
+    EcoRouteResult()
+        : error(0), drive_time(0), walk_time(0), parkingNode(-1) {}
+};
+
 class RoutePlanner {
     public:
         RoutePlanner();
         vector<int> dijkstra(Graph<Location> g, int source, int target, std::unordered_map<int,Vertex<Location> *> locations,bool isDriving);
         pair<vector<int>,vector<int>> execIndependentRoutePlanning(Data data,int source, int target);
 
-        pair<vector<int>, vector<int>> execRestrictedRoutePlanning(Data data, int source, int target,
-                                                                   const std::vector<int> &avoidNodes,
-                                                                   const std::vector<std::pair<int, int> > &avoidEdges,
-                                                                   int includeNode, bool isDriving);
+        EcoRouteResult execRestrictedRoutePlanning(Data data, int source, int target,
+                                                   const std::vector<int> &avoidNodes,
+                                                   const std::vector<std::pair<int, int> > &avoidEdges,
+                                                   int includeNode, bool isDriving);
 
-        pair<vector<int>, vector<int>> execEnvironmentallyFriendlyRoutePlanning(
+        EcoRouteResult execEnvironmentallyFriendlyRoutePlanning(
             Data data, int source, int target, const std::vector<int> &avoidNodes,
             const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime);
         // unordered_map<int, Vertex<Location>*> findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving);
