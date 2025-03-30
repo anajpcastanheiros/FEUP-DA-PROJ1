@@ -1,3 +1,0 @@
-Mode:  Walking
-Source:  2
-Destination:  2
