@@ -4,6 +4,9 @@
 
 #include "BatchMode.h"
 
+#include <functional>
+#include <unordered_map>
+
 
 BatchMode::BatchMode(){}
 
