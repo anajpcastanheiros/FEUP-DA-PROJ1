@@ -27,8 +27,8 @@ Menu::Menu() {
  */
 int Menu::run() {
     int option = selectTypeOfMenu();
-    std::string inputFile = "../Data/input.txt";
-    std::string outputFile = "../Data/output.txt";
+    std::string inputFile = "../input.txt";
+    std::string outputFile = "../output.txt";
 
     while(option != 0){
         switch(option){
@@ -38,7 +38,10 @@ int Menu::run() {
             case 2:
                 batchMode.processBatchFile(inputFile, outputFile);
                 std::cout << "Done! Check your output.txt file!" << std::endl;
-                break;
+                return 0;
+            case 3:
+                std::cout << "Bye bye!" << std::endl;
+                return 0;
             default:
                 std::cout << "Invalid option, try again" << std::endl;
         }
@@ -58,7 +61,7 @@ int Menu::selectTypeOfMenu() {
     std::cout << "Welcome to our GPS! Please choose your mode:" << std::endl;
     std::cout << "1. Terminal" << std::endl;
     std::cout << "2. Input file" << std::endl;
-    std::cout << "0. Exit" << std::endl;
+    std::cout << "3. Exit" << std::endl;
 
     std::cout << "Enter your choice: ";
     std::cin >> choice;
@@ -244,7 +247,6 @@ void Menu::execRestrictedMode() {
     } else {
         std::cout << "No restricted route found.\n";
     }
-
     data.resetGraph();
 }
 
@@ -319,6 +321,7 @@ void Menu::execApproximateSolution(Data data, int source, int target,
             std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
         }
     }
+    data.resetGraph();
 }
 
 /**

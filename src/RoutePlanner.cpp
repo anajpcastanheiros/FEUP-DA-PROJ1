@@ -210,7 +210,6 @@ unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph
 
 EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime) {
     Graph<Location> g = data.get_graph();
-    vector<int> v;
 
     // Reset all visited flags
     for (auto v : g.getVertexSet()) {
@@ -226,6 +225,12 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
 
     unordered_map<int, Vertex<Location>*> targetParkingNodes = findParking(data, g, target, parkingNodesMap, maxWalkTime);
     EcoRouteResult result;
+
+    if((data.get_locations_by_id().count(source) > 0 && data.get_locations_by_id()[source]->getParking()) ||
+    data.get_locations_by_id().count(target) > 0 && data.get_locations_by_id()[target]->getParking()) {
+        result.error_message = {"Impossible Route! The source and the destination nodes cannot be Parking Nodes.", 3};
+        return result;
+    }
 
     if (targetParkingNodes.empty()) {
         result.error_message = {"Message:No possible route with max. walking time of " + std::to_string(maxWalkTime) + " minutes.", 0};

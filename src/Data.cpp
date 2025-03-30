@@ -127,5 +127,8 @@ void Data::resetGraph() {
         vertex->setDist(INF);       ///< Reset distance to infinity.
         vertex->setPath(nullptr);   ///< Reset the path.
         vertex->setVisited(false);  ///< Mark as unvisited.
+        for (auto e : vertex->getAdj()) {
+                e->setSelected(false);
+        }
     }
 }

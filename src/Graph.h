@@ -76,6 +76,11 @@ protected:
 template <class T>
 class Edge {
 public:
+    /*
+    We replaced the weight attribute by two attributes for describing
+    the weight according to the graph given needs:
+    walking for the walk time and driving for the drive time
+     */
     Edge(Vertex<T> *orig, Vertex<T> *dest, int driving, int walking);
 
     Vertex<T> * getDest() const;
