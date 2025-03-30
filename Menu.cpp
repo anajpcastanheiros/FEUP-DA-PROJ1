@@ -241,12 +241,11 @@ void Menu::execEnvironmentallyFriendlyMode() {
         // Print Driving Route (from 0 to parkingNode - 1)
         std::cout << "DrivingRoute:";
         for (size_t i = 0; i < result.second.size(); ++i) {
+            std::cout << result.second[i];  // Print the current node
             if (result.second[i] == parkingNode) {
-                cout << "," << result.second[i];
-                break;
-            }; // Stop before the parking node
-            std::cout << result.second[i];
-            if (i != result.second.size() - 1 && result.second[i] != parkingNode - 1) {
+                break;  // Stop after the parking node
+            }
+            if (i != result.second.size() - 1) {
                 std::cout << ",";  // Add commas between IDs
             }
         }
@@ -273,9 +272,10 @@ void Menu::execEnvironmentallyFriendlyMode() {
         std::cout << "TotalTime:" << result.first[0]+result.first[1] << "\n";
 
     } else {
-        std::cout << "No restricted route found.\n";
+        std::cout << "Message:No possible route with max. walking time of "<< maxWalkTime << "minutes\n";
     }
 
+    data.resetGraph();
 }
 
 

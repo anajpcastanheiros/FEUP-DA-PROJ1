@@ -247,10 +247,11 @@ pair<vector<int>, vector<int>> RoutePlanner::execEnvironmentallyFriendlyRoutePla
     //Todos os parking nodes
     std::unordered_map<int, Vertex<Location>*> parkingNodesMap;
     for (auto &location : data.get_locations_by_id()) {
-        if (location.second->getParking()) {
+        if (location.second->getParking() && find(avoidNodes.begin(), avoidNodes.end(), location.first) == avoidNodes.end()) {
             parkingNodesMap[location.first] = location.second;
         }
     }
+
 
     unordered_map<int, Vertex<Location>*> targetParkingNodes = findParking(data, g, target, parkingNodesMap, maxWalkTime);
 
