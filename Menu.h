@@ -2,6 +2,8 @@
 #define MENU_H
 #include "Data.h"
 #include  "RoutePlanner.h"
+#include "BatchMode.h"
+
 class Menu {
   public:
     Menu();
@@ -22,6 +24,7 @@ class Menu {
     void execRestrictedMode();
     void execEnvironmentallyFriendlyMode();
     RoutePlanner routePlanner;
+    BatchMode batchMode;
 };
 
 

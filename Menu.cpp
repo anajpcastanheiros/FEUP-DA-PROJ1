@@ -1,5 +1,4 @@
 #include "Menu.h"
-#include "BatchMode.h"
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -10,6 +9,7 @@
 Menu::Menu() {
     data = Data();
     routePlanner = RoutePlanner();
+    batchMode = BatchMode();
 }
 
 int Menu::selectTypeOfMenu() {
@@ -34,6 +34,8 @@ int Menu::selectTypeOfMenu() {
 
 int Menu::run() {
     int option = selectTypeOfMenu();
+    std::string inputFile = "/home/xaninhozzz/Desktop/uni/da/projeto1_da/input.txt";
+    std::string outputFile = "/home/xaninhozzz/Desktop/uni/da/projeto1_da/output.txt";
 
     while(option != 0){
         switch(option){
@@ -41,8 +43,11 @@ int Menu::run() {
                 modeChoice();
             break;
             case 2:
-                //inputTxtFile();
+                batchMode.processBatchFile(inputFile, outputFile);
+                cout << "Done! Check your output.txt file!" << endl;
             break;
+            case 0:
+
             default:
                 std::cout << "Invalid option try again" << std::endl;
         }
