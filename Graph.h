@@ -420,6 +420,7 @@ template <class T>
 bool Graph<T>::addVertex(const T &in, bool HasParking) {
     if (findVertex(in) != nullptr)
         return false;
+
     vertexSet.push_back(new Vertex<T>(in,HasParking));
     return true;
 }
