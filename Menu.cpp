@@ -55,7 +55,7 @@ void Menu::modeChoice() {
     int choice;
 
     std::cout << "1. Driving" << std::endl;
-    std::cout << "2. Both" << std::endl;
+    std::cout << "2. Driving and Walking" << std::endl;
     std::cout << "0. Back" << std::endl;
 
     std::cout << "Enter your choice: ";
@@ -71,11 +71,12 @@ void Menu::modeChoice() {
 
     switch (choice) {
         case 1:
-            cout << "Mode: Driving" << std::endl;
+            cout << "Mode:driving" << std::endl;
             drivingModeFunctions();
         break;
         case 2:
-            cout << "Mode: Environmentally-Friendly" << std::endl;
+            cout << "Mode:driving-walking" << std::endl;
+            execEnvironmentallyFriendlyMode();
         break;
         case 0:
             cout << "Going Back ..." << std::endl;
@@ -112,9 +113,6 @@ void Menu::drivingModeFunctions() {
         break;
         case 2:
             execRestrictedMode();
-            break;
-        case 3:
-            execEnvironmentallyFriendlyMode();
             break;
         case 0:
             break;
@@ -200,30 +198,17 @@ void Menu::execRestrictedMode() {
 
     getAvoidData(avoidNodes, avoidEdges, includeNode);
 
-    auto result = routePlanner.execRestrictedRoutePlanning(data, source_dest.first, source_dest.second, avoidNodes, avoidEdges, includeNode);
+    auto result = routePlanner.execRestrictedRoutePlanning(data, source_dest.first, source_dest.second, avoidNodes, avoidEdges, includeNode, true);
 
-    int total = 0;
-    for (int i = 0; i < result.size() - 1; i++) {
-        int v1 = result[i];
-        int v2 = result[i + 1];
-        for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
-            if (edge->getDest()->getInfo().getId() == v2) {
-                total += edge->getWeight();
-                //cout << total << endl;
-                break;
-            }
-        }
-    }
-
-    if (!result.empty()) {
+    if (!result.second.empty()) {
         std::cout << "RestrictedDrivingRoute:";
-        for (size_t i = 0; i < result.size(); ++i) {
-            std::cout << result[i];
-            if (i != result.size() - 1) {
+        for (size_t i = 0; i < result.second.size(); ++i) {
+            std::cout << result.second[i];
+            if (i != result.second.size() - 1) {
                 std::cout << ",";  // Add commas between IDs
             }
         }
-        std::cout << "(" << total << ")\n";
+        std::cout << "(" << result.first[0] << ")\n";
     } else {
         std::cout << "No restricted route found.\n";
     }
@@ -249,7 +234,48 @@ void Menu::execEnvironmentallyFriendlyMode() {
 
     auto result = routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source_dest.first, source_dest.second, avoidNodes, avoidEdges, maxWalkTime);
 
-    //fazer loop depois de parkingNode para ter maxWalkTime, ou seja, retornar parkingNode ou já maxWalkTime
+    if (!result.second.empty()) {
+        // Extract the parking node (from result.first[2])
+        int parkingNode = result.first[2];
+
+        // Print Driving Route (from 0 to parkingNode - 1)
+        std::cout << "DrivingRoute:";
+        for (size_t i = 0; i < result.second.size(); ++i) {
+            if (result.second[i] == parkingNode) {
+                cout << "," << result.second[i];
+                break;
+            }; // Stop before the parking node
+            std::cout << result.second[i];
+            if (i != result.second.size() - 1 && result.second[i] != parkingNode - 1) {
+                std::cout << ",";  // Add commas between IDs
+            }
+        }
+        std::cout << "(" << result.first[0] << ")\n";  // Print the drive time
+
+        std::cout << "ParkingNode:" << parkingNode << "\n";
+
+        // Print Walking Route (from parkingNode to the end)
+        std::cout << "WalkingRoute:";
+        bool first = true;
+        for (size_t i = 0; i < result.second.size(); ++i) {
+            if (result.second[i] == parkingNode) {
+                // Start printing walking route from parking node
+                for (size_t j = i; j < result.second.size(); ++j) {
+                    if (!first) std::cout << ",";  // Add commas between IDs
+                    std::cout << result.second[j];
+                    first = false;
+                }
+                break; // We have printed the walking route, so exit the loop
+            }
+        }
+        std::cout << "(" << result.first[1] << ")\n";  // Print the walk time
+
+        std::cout << "TotalTime:" << result.first[0]+result.first[1] << "\n";
+
+    } else {
+        std::cout << "No restricted route found.\n";
+    }
+
 }
 
 
@@ -297,7 +323,7 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
     std::string line;
 
     // Read AvoidNodes
-    std::cout << "Enter AvoidNodes:<id>,<id>,... (or type 'none' to skip): ";
+    std::cout << "Enter AvoidNodes:";
     std::getline(std::cin, line);
     if (!line.empty()) {
         std::stringstream ss(line);
@@ -306,12 +332,10 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
             if (!token.empty())
                 avoidNodes.push_back(std::stoi(token));
         }
-    } else {
-        std::cout << "No nodes to avoid.\n";
     }
 
     // Read AvoidEdges
-    std::cout << "Enter AvoidEdges:(id,id),(id,id),... (or type 'none' to skip): ";
+    std::cout << "Enter AvoidSegments:";
     std::getline(std::cin, line);
     if (!line.empty()) {
         std::stringstream ss(line);
@@ -330,20 +354,18 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
             // Remove the comma at the start of the next segment (if any)
             if (ss.peek() == ',') ss.ignore();
         }
-    } else {
-        std::cout << "No edges to avoid.\n";
     }
 
     // Read IncludeNode
-    if (includeNode != -1)
-        std::cout << "Enter IncludeNode:<id> (or type 'none' to skip): ";
+    if (includeNode != -1) {
+        std::cout << "Enter IncludeNode:";
         std::getline(std::cin, line);  // Read input
         if (!line.empty()) {
             includeNode = std::stoi(line);  // Get the specific node to include
         } else {
             includeNode = -1;  // No specific node to include
-            std::cout << "No specific include node.\n";
         }
+    }
 }
 
 

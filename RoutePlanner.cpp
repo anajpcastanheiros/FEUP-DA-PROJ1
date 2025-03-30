@@ -86,7 +86,11 @@ pair<vector<int>,vector<int>> RoutePlanner::execIndependentRoutePlanning(Data da
     return  {bestPath,secondBestPath};
 }
 
-vector<int> RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int target, const std::vector<int>& avoidNodes, const std::vector<std::pair<int, int>>& avoidEdges, int includeNode) {
+pair<vector<int>, vector<int>> RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int target,
+                                                                         const std::vector<int> &avoidNodes,
+                                                                         const std::vector<std::pair<int, int> > &
+                                                                         avoidEdges,
+                                                                         int includeNode, bool isDriving = true) {
     Graph<Location> g = data.get_graph();
 
     // Reset all visited flags
@@ -116,24 +120,66 @@ vector<int> RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int
         }
     }
 
+    vector<int> path1;
+    vector<int> path2;
     // --- If includeNode is not used (-1), run regular Dijkstra ---
     if (includeNode == -1 || includeNode == source || includeNode == target) {
-        return dijkstra(g, source, target, data.get_locations_by_id());
+        path1 = dijkstra(g, source, target, data.get_locations_by_id());
     }
 
     // --- Otherwise, run in two parts ---
-    auto path1 = dijkstra(g, source, includeNode, data.get_locations_by_id());
-    if (path1.empty()) return {};
+    else {
+        path1 = dijkstra(g, source, includeNode, data.get_locations_by_id());
+        if (path1.empty()) return {};
 
+        if (isDriving) {
+            path2 = dijkstra(g, includeNode, target, data.get_locations_by_id());
+        }
+        else {
+            path2 = dijkstra(g, includeNode, target, data.get_locations_by_id(), false);
+        }
 
-    auto path2 = dijkstra(g, includeNode, target, data.get_locations_by_id());
-    if (path2.empty()) return {};
+        if (path2.empty()) return {};
 
-    path1.pop_back();
-    path1.insert(path1.end(), path2.begin(), path2.end());
+        path1.pop_back();
+        path1.insert(path1.end(), path2.begin(), path2.end());
+    }
 
+    //adicionar flag para parar no parkingNode e mudar para walking
+    int total_drive = 0;
+    int total_walk = 0;
+    vector<int> times_parkingNode(3,0);
 
-    return path1;
+    // Find the index of the includeNode in path1 (only if isDriving is false)
+    int includeNodeIndex = (isDriving) ? -1 : std::find(path1.begin(), path1.end(), includeNode) - path1.begin();
+
+    for (int i = 0; i < path1.size() - 1; i++) {
+        int v1 = path1[i];
+        int v2 = path1[i + 1];
+        for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
+            if (edge->getDest()->getInfo().getId() == v2) {
+                if (isDriving) {
+                    // Case 1: Both segments are driving
+                    total_drive += edge->getWeight();
+                } else {
+                    // Case 2: First part is driving, second part is walking
+                    if (i < includeNodeIndex) {
+                        total_drive += edge->getWeight();
+                    } else {
+                        total_walk += edge->getWeight(false);
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    //segmentation fault here
+    times_parkingNode[0] = total_drive;
+    times_parkingNode[1] = total_walk;
+    times_parkingNode[2] = includeNode;
+
+    return {times_parkingNode, path1};
 
 }
 
@@ -156,49 +202,38 @@ vector<int> RoutePlanner::execRestrictedRoutePlanning(Data data, int source, int
 //     return reachableParkingNodes;
 // }
 
-unordered_map<int, Vertex<Location>*> RoutePlanner::findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving, int maxWalkTime) {
-    // Map to store reachable parking nodes from the source (vertexID)
+unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph<Location> g, int target, unordered_map<int, Vertex<Location>*> parkingNodesMap, int maxWalkTime) {
+    // Map to store reachable parking nodes from the source (target)
     unordered_map<int, Vertex<Location>*> reachableParkingNodes;
 
-    // Step 1: Run Dijkstra to find the first reachable parking nodes from the source
-    auto parkingFromSource = dijkstra(g, vertexID, -1, data.get_locations_by_id(), isDriving);  // Pass isDriving to decide walking or driving
+    // Step 1: Run Dijkstra to find reachable parking nodes from the target
 
-    for (auto &node : parkingNodesMap) {
-        // Check if the parking node is in the shortest path
-        if (find(parkingFromSource.begin(), parkingFromSource.end(), node.first) != parkingFromSource.end()) {
-            // If the mode is walking, check the walk time on the edges leading to the parking node
-            if (!isDriving) {
-                int totalWalkTime = 0;
-                Vertex<Location>* currentVertex = data.get_locations_by_id()[vertexID];
+    for (auto &node : parkingNodesMap){
+        auto pathTargetParking = dijkstra(g, target, node.first, data.get_locations_by_id(), false);
 
-                // Traverse the path to calculate the total walk time to this parking node
-                while (currentVertex != node.second) {
-                    for (auto edge : currentVertex->getAdj()) {
-                        if (edge->getDest() == node.second) {
-                            totalWalkTime += edge->getWeight(false);  // Use the weight for walking time (false means walking)
-                            break;
-                        }
-                    }
-                    currentVertex = currentVertex->getAdj()[0]->getDest();  // Move to the next vertex in the path
+        int walk_time = 0;
+        
+        for(int i = 0; i < pathTargetParking.size() - 1; i++) {         
+            int v1 = pathTargetParking[i];
+            int v2 = pathTargetParking[i + 1];
+            for (auto edge : data.get_locations_by_id()[v1]->getAdj()) {
+                if (edge->getDest()->getInfo().getId() == v2) {
+                    walk_time += edge->getWeight(false);
+                    break;
                 }
-
-                // Add the parking node if the total walking time is within the limit
-                if (totalWalkTime <= maxWalkTime) {
-                    reachableParkingNodes[node.first] = node.second;  // Insert into map (node.first = parking node id, node.second = vertex)
-                }
-            } else {
-                // If the mode is driving, add the node without checking walk time
-                reachableParkingNodes[node.first] = node.second;
             }
         }
+        if (walk_time <= maxWalkTime){
+            reachableParkingNodes[node.first] = node.second;
+        }
+
     }
 
-    // Return the reachable parking nodes
     return reachableParkingNodes;
 }
 
 
-vector<int> RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int>& avoidNodes, const std::vector<std::pair<int, int>>& avoidEdges, int maxWalkTime) {
+pair<vector<int>, vector<int>> RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime) {
     // era pair<vector<int>, int>
     Graph<Location> g = data.get_graph();
     // pair<vector<int>, int> p;
@@ -217,21 +252,51 @@ vector<int> RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data, in
         }
     }
 
-    unordered_map<int, Vertex<Location>*> targetParkingNodes = findFirstParking(data, g, target, parkingNodesMap, false, maxWalkTime);
-    unordered_map<int, Vertex<Location>*> sourceParkingNodes = findFirstParking(data, g, source, parkingNodesMap, true, maxWalkTime);
+    unordered_map<int, Vertex<Location>*> targetParkingNodes = findParking(data, g, target, parkingNodesMap, maxWalkTime);
+
+    
+    //unordered_map<int, Vertex<Location>*> sourceParkingNodes = findFirstParking(data, g, source, parkingNodesMap, true, maxWalkTime);
 
     // Step 3: Find the intersection of parking nodes from the source and target
-    unordered_map<int, Vertex<Location>*> commonParkingNodes;
-    for (auto &node : sourceParkingNodes) {
-        // If the node is also in the targetParkingNodes map, add it to commonParkingNodes
-        if (targetParkingNodes.find(node.first) != targetParkingNodes.end()) {
-            commonParkingNodes[node.first] = node.second;
+    // unordered_map<int, Vertex<Location>*> commonParkingNodes;
+    // for (auto &node : sourceParkingNodes) {
+    //     // If the node is also in the targetParkingNodes map, add it to commonParkingNodes
+    //     if (targetParkingNodes.find(node.first) != targetParkingNodes.end()) {
+    //         commonParkingNodes[node.first] = node.second;
+    //     }
+    // }
+
+    vector<int> bestPath;
+    vector<int> bestTime_parkingNode(3,0);   //[0] = drive_time, [1] = walk_time, [2] = parkingNode
+    int smallestTravelTime = INT_MAX;
+    int biggestWalkTime = -1;
+
+    //[drive_time, walk_time, parkingNode] , path
+    pair<vector<int>, vector<int>> path;
+
+    for (auto &node : targetParkingNodes){
+        path = execRestrictedRoutePlanning(data, source, target, avoidNodes, avoidEdges, node.first, false);
+
+        // < travel time, if =  > walk_time
+
+        int totalTravelTime = path.first[0] + path.first[1];
+
+        if (totalTravelTime < smallestTravelTime) {
+            bestTime_parkingNode = path.first;
+            smallestTravelTime = totalTravelTime;
+            bestPath = path.second;
         }
+        else if (totalTravelTime == smallestTravelTime) {
+            if (path.first[1] > biggestWalkTime) {
+                biggestWalkTime = path.first[1];
+                bestTime_parkingNode = path.first;
+                bestPath = path.second;
+            }
+            //bestTime_parkingNode[1] = biggestWalkTime;
+        }
+
     }
-    
-    for (auto &node : commonParkingNodes){
-        auto path = execRestrictedRoutePlanning(data, source, target, 
-            avoidNodes, avoidEdges, node.first);
-    }
+
+    return {bestTime_parkingNode, bestPath};
 
 }
