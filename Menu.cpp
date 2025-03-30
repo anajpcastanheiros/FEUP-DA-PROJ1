@@ -214,6 +214,71 @@ void Menu::execRestrictedMode() {
     data.resetGraph();
 }
 
+void Menu::execApproximateSolution(Data data, int source, int target, const std::vector<int> &avoidNodes, const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime, int errortype) {
+    vector<EcoRouteResult> results;
+    if (errortype == 0) {
+        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, avoidNodes, avoidEdges,1000));
+
+        std::vector<int> updatedAvoidNodes = avoidNodes;
+        std::vector<std::pair<int, int>> updatedAvoidEdges = avoidEdges;
+
+        const EcoRouteResult& firstResult = results[0];
+
+        for (size_t i = 2; i < firstResult.path.size() - 1; ++i) {
+            updatedAvoidNodes.push_back(firstResult.path[i]);
+        }
+
+        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, updatedAvoidNodes, avoidEdges, 1000));
+    }
+    else if (errortype == 1) {
+        vector<int> emptyNodes;
+        vector<pair<int,int>> emptyEdges;
+        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, emptyNodes, emptyEdges, maxWalkTime));
+        results.push_back(routePlanner.execEnvironmentallyFriendlyRoutePlanning(data, source, target, emptyNodes, emptyEdges, maxWalkTime));
+    }
+
+    for (auto result : results){
+        if (!result.path.empty()) {
+            // Extract the parking node (from result.first[2])
+            int parkingNode = result.parkingNode;
+
+            // Print Driving Route (from 0 to parkingNode - 1)
+            std::cout << "DrivingRoute:";
+            for (size_t i = 0; i < result.path.size(); ++i) {
+                std::cout << result.path[i];  // Print the current node
+                if (result.path[i] == parkingNode) {
+                    break;  // Stop after the parking node
+                }
+                if (i != result.path.size() - 1) {
+                    std::cout << ",";  // Add commas between IDs
+                }
+            }
+            std::cout << "(" << result.drive_time << ")\n";  // Print the drive time
+
+            std::cout << "ParkingNode:" << parkingNode << "\n";
+
+            // Print Walking Route (from parkingNode to the end)
+            std::cout << "WalkingRoute:";
+            bool first = true;
+            for (size_t i = 0; i < result.path.size(); ++i) {
+                if (result.path[i] == parkingNode) {
+                    // Start printing walking route from parking node
+                    for (size_t j = i; j < result.path.size(); ++j) {
+                        if (!first) std::cout << ",";  // Add commas between IDs
+                        std::cout << result.path[j];
+                        first = false;
+                    }
+                    break; // We have printed the walking route, so exit the loop
+                }
+            }
+            std::cout << "(" << result.walk_time << ")\n";  // Print the walk time
+
+            std::cout << "TotalTime:" << result.walk_time+result.drive_time << "\n";
+        }
+
+    }
+}
+
 void Menu::execEnvironmentallyFriendlyMode() {
     auto source_dest = getSource_Destination();
 
@@ -276,9 +341,10 @@ void Menu::execEnvironmentallyFriendlyMode() {
         std::cout << "ParkingNode:" << endl;
         std::cout << "WalkingRoute:" << endl;
         std::cout << "TotalTime:" << endl; //<< result.walk_time+result.drive_time << "\n";
-        std::cout << result.error_message << std::endl;
+        std::cout << result.error_message.first << std::endl;
+        data.resetGraph();
     }
-
+    execApproximateSolution(data, source_dest.first, source_dest.second, avoidNodes, avoidEdges, maxWalkTime, result.error_message.second);
     data.resetGraph();
 }
 

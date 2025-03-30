@@ -20,6 +20,12 @@ class Menu {
 
     void execDriveMode();
     void execRestrictedMode();
+
+    void execApproximateSolution(Data data, int source, int target,
+                                                   const std::vector<int> &avoidNodes,
+                                                   const std::vector<std::pair<int, int> > &avoidEdges,
+                                                   int maxWalkTime, int errortype);
+
     void execEnvironmentallyFriendlyMode();
     RoutePlanner routePlanner;
 };

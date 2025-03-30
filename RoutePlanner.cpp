@@ -147,7 +147,7 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
         path1.insert(path1.end(), path2.begin(), path2.end());
 
         if (path1.empty()) {
-            result.error_message = "No valid path found due to blocked nodes or edges.";
+            result.error_message = {"No valid path found due to blocked nodes or edges.", 1};
         }
     }
 
@@ -182,25 +182,6 @@ EcoRouteResult RoutePlanner::execRestrictedRoutePlanning(Data data, int source, 
     return result;
 
 }
-
-//Salvo aqui caso dê molho
-
-// unordered_map<int, Vertex<Location>*> RoutePlanner::findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving) {
-//     // Vector to store reachable parking nodes from the source (vertexID)
-//     unordered_map<int, Vertex<Location>*> reachableParkingNodes;
-//
-//     // Step 1: Run Dijkstra to find the first reachable parking nodes from the source
-//     auto parkingFromSource = dijkstra(g, vertexID, -1, data.get_locations_by_id(), isDriving);
-//
-//     for (auto &node : parkingNodesMap) {
-//         // Check if the parking node is in the shortest path
-//         if (find(parkingFromSource.begin(), parkingFromSource.end(), node.first) != parkingFromSource.end()) {
-//             reachableParkingNodes[node.first] = node.second;  // Insert into map (node.first = parking node id, node.second = vertex)
-//         }
-//     }
-//     // Step 2: Now that we have the reachable parking nodes, return the first one(s)
-//     return reachableParkingNodes;
-// }
 
 unordered_map<int, Vertex<Location>*> RoutePlanner::findParking(Data data, Graph<Location> g, int target, unordered_map<int, Vertex<Location>*> parkingNodesMap, int maxWalkTime) {
     // Map to store reachable parking nodes from the source (target)
@@ -256,7 +237,7 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
     EcoRouteResult result;
 
     if (targetParkingNodes.empty()) {
-        result.error_message = "No reachable parking nodes found with the max. walking time of " + std::to_string(maxWalkTime) + " minutes.";
+        result.error_message = {"No reachable parking nodes found with the max. walking time of " + std::to_string(maxWalkTime) + " minutes.", 0};
     }
 
     vector<int> bestPath;
