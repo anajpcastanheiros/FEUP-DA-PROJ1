@@ -12,23 +12,6 @@
 //     data.loadDistances("Distances.csv");
 //     //menu.getUserModeSourceDestination();
 //     return 0;
-            /*
-            *for (auto d = 0; d < 10 ; d++) {
-            auto v = graph.getVertexSet()[d];
-            std::cout << "Location Code: " << v->getInfo() << std::endl;
-            std::cout << "Has Parking: " << (v->getParking() ? "Yes" : "No") << std::endl;
-            std::cout << "Connections:\n";
-            for (auto e : v->getAdj()) {
-            std::cout << "  → " << e->getDest()->getInfo()
-            << " [Drive: " << e->getWeight()
-            << "]" << std::endl;
-            std::cout << "  → " << e->getDest()->getInfo()
-            << " [Walk: " << e->getWeight(false)
-            << "]" << std::endl;
-            }
-            std::cout << "------------------------\n";
-            }
-            */
 // }
 
 #include "Graph.h"
@@ -39,4 +22,3 @@ int main() {
     Menu menu;
     menu.run();
 }
-

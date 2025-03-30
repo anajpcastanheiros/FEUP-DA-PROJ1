@@ -28,21 +28,21 @@ struct EcoRouteResult {
 };
 
 class RoutePlanner {
-    public:
-        RoutePlanner();
-        vector<int> dijkstra(Graph<Location> g, int source, int target, std::unordered_map<int,Vertex<Location> *> locations,bool isDriving);
-        pair<vector<int>,vector<int>> execIndependentRoutePlanning(Data data,int source, int target);
+public:
+    RoutePlanner();
+    vector<int> dijkstra(Graph<Location> g, int source, int target, std::unordered_map<int,Vertex<Location> *> locations,bool isDriving);
+    pair<vector<int>,vector<int>> execIndependentRoutePlanning(Data data,int source, int target);
 
-        EcoRouteResult execRestrictedRoutePlanning(Data data, int source, int target,
-                                                   const std::vector<int> &avoidNodes,
-                                                   const std::vector<std::pair<int, int> > &avoidEdges,
-                                                   int includeNode, bool isDriving);
+    EcoRouteResult execRestrictedRoutePlanning(Data data, int source, int target,
+                                               const std::vector<int> &avoidNodes,
+                                               const std::vector<std::pair<int, int> > &avoidEdges,
+                                               int includeNode, bool isDriving);
 
-        EcoRouteResult execEnvironmentallyFriendlyRoutePlanning(
-            Data data, int source, int target, const std::vector<int> &avoidNodes,
-            const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime);
-        // unordered_map<int, Vertex<Location>*> findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving);
-        unordered_map<int, Vertex<Location>*> findParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, int maxWalkTime);
+    EcoRouteResult execEnvironmentallyFriendlyRoutePlanning(
+        Data data, int source, int target, const std::vector<int> &avoidNodes,
+        const std::vector<std::pair<int, int> > &avoidEdges, int maxWalkTime);
+    // unordered_map<int, Vertex<Location>*> findFirstParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, bool isDriving);
+    unordered_map<int, Vertex<Location>*> findParking(Data data, Graph<Location> g, int vertexID, unordered_map<int, Vertex<Location>*> parkingNodesMap, int maxWalkTime);
 
 };
 

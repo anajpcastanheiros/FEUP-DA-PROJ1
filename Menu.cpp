@@ -10,6 +10,7 @@
 Menu::Menu() {
     data = Data();
     routePlanner = RoutePlanner();
+    batchMode = BatchMode();
 }
 
 int Menu::selectTypeOfMenu() {
@@ -34,6 +35,8 @@ int Menu::selectTypeOfMenu() {
 
 int Menu::run() {
     int option = selectTypeOfMenu();
+    std::string inputFile = "/input.txt";
+    std::string outputFile = "/output.txt";
 
     while(option != 0){
         switch(option){
@@ -41,7 +44,8 @@ int Menu::run() {
                 modeChoice();
             break;
             case 2:
-                //inputTxtFile();
+                batchMode.processBatchFile(inputFile, outputFile);
+                cout << "Done! Check your output.txt file!" << endl;
             break;
             default:
                 std::cout << "Invalid option try again" << std::endl;
@@ -437,9 +441,3 @@ void Menu::getAvoidData(std::vector<int>& avoidNodes,
         }
     }
 }
-
-
-
-
-
-

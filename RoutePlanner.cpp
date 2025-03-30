@@ -237,7 +237,7 @@ EcoRouteResult RoutePlanner::execEnvironmentallyFriendlyRoutePlanning(Data data,
     EcoRouteResult result;
 
     if (targetParkingNodes.empty()) {
-        result.error_message = {"No reachable parking nodes found with the max. walking time of " + std::to_string(maxWalkTime) + " minutes.", 0};
+        result.error_message = {"Message:No possible route with max. walking time of " + std::to_string(maxWalkTime) + " minutes.", 0};
     }
 
     vector<int> bestPath;

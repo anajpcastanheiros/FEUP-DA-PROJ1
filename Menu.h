@@ -2,8 +2,10 @@
 #define MENU_H
 #include "Data.h"
 #include  "RoutePlanner.h"
+#include "BatchMode.h"
+
 class Menu {
-  public:
+public:
     Menu();
     int run();
     int selectTypeOfMenu();
@@ -28,8 +30,8 @@ class Menu {
 
     void execEnvironmentallyFriendlyMode();
     RoutePlanner routePlanner;
+    BatchMode batchMode;
 };
 
 
 #endif // MENU_H
-
