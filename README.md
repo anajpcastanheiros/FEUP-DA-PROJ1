@@ -34,3 +34,6 @@ The goal of this project is to create a path-planning tool for urban navigation,
 
 * The project was developed collaboratively to enhance teamwork and project management skills.
 * A concise demo presentation was delivered to showcase the tool’s functionalities.
+
+## Project Presentation
+[📄 Project Presentation](doc/Project_Presentation.pdf)
